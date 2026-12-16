@@ -5,7 +5,8 @@ A plain, black-and-white page for practising reading sheet music on the piano.
 - **Single notes:** random notes on the treble or bass staff, or both mixed. Note names fade as you learn them. Notes you miss come back more often, and a Review button drills them.
 - **Pieces:** 21 public-domain classical pieces (Bach, Beethoven, Burgmüller, Chopin, Handel, Haydn, Mozart, Satie, Scarlatti, Tchaikovsky) on a grand staff. The next note to play is highlighted. Practise left hand, right hand or both, one passage on repeat or the whole piece.
 - **Input:** a one-octave computer keyboard (A W S E D F T G Y H U J K = C to C) or the on-screen keys. MIDI keyboard support is planned.
-- Works on phones and tablets. The settings menu (⚙) switches individual features on and off.
+- Works on phones and tablets. The settings menu (⚙) switches individual features on and off, and has dark and high-contrast modes.
+- Two profiles, **Albert** and **Test**, each with its own progress and settings. Switch between them in ⚙.
 
 ## Run it
 
@@ -19,11 +20,18 @@ Then go to http://localhost:8000. Opening `index.html` straight from disk won't 
 
 To host it on GitHub Pages: Settings → Pages → Deploy from branch → `main`, folder `/`.
 
+## Install it on an Android phone
+
+1. Open the GitHub Pages address in **Chrome**.
+2. Tap **⋮ → Add to Home screen → Install**.
+3. It now opens full screen like an app, and works offline after the first visit. Pieces you've opened before stay available offline.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `index.html` | The app |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline use and installing to a phone's home screen |
 | `samples.js` | Piano samples (embedded) and clef glyphs |
 | `vexflow.js` | VexFlow 4.2.5, which draws the notation |
 | `pieces/` | Pieces in the compact format the app reads |
