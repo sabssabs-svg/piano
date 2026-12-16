@@ -1,0 +1,56 @@
+[
+{
+"id": "bach-prelude-c-bwv846",
+"title": "Prelude in C major, BWV 846 (Well-Tempered Clavier I)",
+"composer": "Johann Sebastian Bach",
+"bars": 35
+},
+{
+"id": "bach-invention-1-bwv772",
+"title": "Invention No. 1 in C major, BWV 772",
+"composer": "Johann Sebastian Bach",
+"bars": 22
+},
+{
+"id": "beethoven-fur-elise-woo59",
+"title": "Für Elise (Bagatelle in A minor), WoO 59",
+"composer": "Ludwig van Beethoven",
+"bars": 126
+},
+{
+"id": "chopin-prelude-op28-4",
+"title": "Prelude in E minor, Op. 28 No. 4",
+"composer": "Frédéric Chopin",
+"bars": 26
+},
+{
+"id": "haydn-sonata-hob16-27-1",
+"title": "Sonata in G major, Hob. XVI:27, I. Allegro con brio",
+"composer": "Joseph Haydn",
+"bars": 201
+},
+{
+"id": "mozart-sonata-k545-1",
+"title": "Piano Sonata in C major, K. 545, I. Allegro",
+"composer": "Wolfgang Amadeus Mozart",
+"bars": 146
+},
+{
+"id": "satie-gymnopedie-1",
+"title": "Gymnopédie No. 1",
+"composer": "Erik Satie",
+"bars": 78
+},
+{
+"id": "scarlatti-sonata-k11",
+"title": "Sonata in C minor, K. 11",
+"composer": "Domenico Scarlatti",
+"bars": 42
+},
+{
+"id": "tchaikovsky-wooden-soldiers-op39-5",
+"title": "March of the Wooden Soldiers, Op. 39 No. 5",
+"composer": "Pyotr Ilyich Tchaikovsky",
+"bars": 48
+}
+]

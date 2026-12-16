@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sight Reading</title>
+<meta name="claude:search" content="A plain black-and-white sight-reading practice tool for piano. Practise single random notes on a treble or bass staff, or real public-domain classical pieces by Bach, Beethoven, Mozart, Chopin, Satie and others on a grand staff where the next note is highlighted. Play on a one-octave computer keyboard layout; options for hand, note names, bars shown, practice loop or full song, a resizable score and keyboard, and a settings menu of tick boxes.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding: 16px; }
+  #app { max-width: 1000px; margin: 0 auto; border: 1px solid #000; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #000; font-size: 14px; }
+  .bar label { display: flex; align-items: center; gap: 4px; }
+  select, button { font: inherit; padding: 2px 6px; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; min-height: 28px; }
+  button { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  button:hover, select:hover { background: #f2f2f2; }
+  button:disabled { color: #aaa; border-color: #aaa; cursor: default; background: #fff; }
+  button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  #counter { margin-left: auto; }
+  .hide { display: none !important; }
+  .hidden { visibility: hidden; }
+
+  /* piece menu */
+  #pieceWrap { position: relative; }
+  #pieceBtn { min-width: 150px; justify-content: space-between; }
+  .menu { position: absolute; top: 100%; left: 0; z-index: 20; background: #fff; border: 1px solid #000; min-width: 170px; margin-top: -1px; padding: 2px 0; }
+  .menu .item { padding: 5px 10px; cursor: pointer; white-space: nowrap; display: flex; justify-content: space-between; gap: 16px; }
+  .menu .item:hover, .menu .item.open { background: #eee; }
+  .menu .item.sel { font-weight: 600; }
+  .menu hr { border: 0; border-top: 1px solid #ccc; margin: 2px 0; }
+  .sub { left: 100%; top: -3px; margin-left: -1px; margin-top: 0; }
+  .menu .grp { position: relative; }
+
+  #main { padding: 16px 10px 10px; display: flex; flex-direction: column; align-items: center; }
+  #staff { width: 100%; max-width: 680px; height: auto; display: block; cursor: pointer; user-select: none; }
+  #staff .label { font-size: 12px; fill: #666; }
+  #staff .note { fill: #000; stroke: #000; }
+  #staff .note.done { fill: #aaa; stroke: #aaa; }
+  #staff .note.wrong { fill: #c00; stroke: #c00; }
+  #staff .target-bg { fill: #eee; }
+  .ok-letter { fill: #1a9e3a; font-size: 22px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+
+  /* score frame (Stage 2) */
+  #tools button { min-width: 32px; justify-content: center; }
+  #zoomLabel, #barLabel { min-width: 62px; text-align: center; }
+  #frame { position: relative; border: 1px dashed #888; max-width: 100%; }
+  #sheet { width: 100%; height: 100%; cursor: pointer; user-select: none; overflow: hidden; }
+  #sheet svg { display: block; width: 100%; height: 100%; }
+  #sheet .done path, #sheet .done rect { fill: #aaa; stroke: #aaa; }
+  #sheet .wrong path { fill: #c00; stroke: #c00; }
+  #sheet .inactive path, #sheet .inactive rect { fill: #9a9a9a; stroke: #9a9a9a; }
+
+  #msg { padding: 40px; color: #666; text-align: center; }
+
+  #letterbox { margin-top: 10px; min-width: 64px; height: 56px; padding: 0 12px; border: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 32px; gap: 10px; }
+  #letterbox.wrong { background: #fdd; }
+  #fb { height: 20px; margin-top: 6px; font-size: 14px; color: #c00; }
+  button[aria-pressed="true"] { background: #e6e6e6; }
+  #kbFrame { position: relative; margin: 20px auto 4px; padding: 6px; border: 1px dashed transparent; }
+  #kbFrame:hover, #kbFrame.resizing { border-color: #888; }
+  #keyboard { position: relative; height: 112px; user-select: none; touch-action: manipulation; }
+  .key { position: absolute; top: 0; border: 1px solid #000; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; font-size: 11px; padding-bottom: 4px; cursor: pointer; border-radius: 0 0 3px 3px; transform-origin: top center; }
+  .anim .key { transition: transform 60ms, background-color 120ms, box-shadow 60ms; }
+  .key .nm { font-weight: 600; display: none; }
+  .key .kc { display: none; }
+  .names .key .nm, .letters .key .kc { display: block; }
+  .key.black .nm { font-size: 0.85em; }
+  .key.white.target { background: #cfe0ff; box-shadow: inset 0 -6px 0 #6b93d6; }
+  .key.black.target { background: #2c4f8a; }
+  .anim .key.down { transform: scaleY(0.985) translateY(1px); box-shadow: inset 0 4px 6px rgba(0,0,0,0.25); }
+  .key.white.ok { background: #c9ebd1; }
+  .key.black.ok { background: #1a7f37; }
+  .key.white.bad { background: #f6c9c9; }
+  .key.black.bad { background: #a51b1b; }
+  .key.white { background: #fff; width: 36px; height: 112px; z-index: 1; color: #000; }
+  .key.black { background: #000; width: 22px; height: 68px; z-index: 2; color: #fff; font-size: 10px; }
+  .key.white.active { background: #ddd; }
+  .key.black.active { background: #555; }
+  .grip { position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; z-index: 5;
+          background: linear-gradient(135deg, transparent 50%, #888 50%, #888 58%, transparent 58%, transparent 70%, #888 70%, #888 78%, transparent 78%); }
+  #kbFrame .grip { opacity: 0.6; }
+  #setWrap { position: relative; }
+  #setBtn { min-width: 32px; justify-content: center; }
+  #setMenu { left: auto; right: 0; padding: 6px 0; min-width: 240px; }
+  #setMenu label { display: flex; align-items: center; gap: 8px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+  #setMenu label:hover { background: #eee; }
+  #setMenu input { width: 16px; height: 16px; margin: 0; accent-color: #000; }
+  #setMenu .note { font-size: 12px; color: #666; padding: 4px 12px 2px; }
+  #legend { font-size: 11px; color: #555; text-align: center; }
+  #footer { font-size: 10px; color: #777; padding: 6px 10px; border-top: 1px solid #000; }
+  #footer a { color: inherit; }
+  #start { position: fixed; inset: 0; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; z-index: 30; }
+  #start span { border: 1px solid #000; background: #fff; padding: 14px 20px; }
+  html { touch-action: manipulation; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  #btnPeek { display: none; }
+  /* Touch screens (phone, Fold inner screen, tablet) */
+  @media (pointer: coarse) {
+    body { padding: 6px; }
+    .bar { gap: 8px; font-size: 15px; }
+    select, button { min-height: 40px; font-size: 16px; }
+    #tools button { min-width: 44px; }
+    .key { font-size: 13px; }
+    .grip { width: 30px; height: 30px; }
+    #kbFrame { border-color: #ccc; }
+    #setMenu label { padding: 10px 14px; font-size: 16px; }
+    #setMenu input { width: 22px; height: 22px; }
+    #main { padding: 10px 4px 8px; }
+    #kbFrame { margin-top: 12px; }
+    #counter { font-size: 16px; }
+  }
+  @media (max-width: 600px) {
+    #pieceBtn { min-width: 0; max-width: 62vw; }
+    #pieceName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .menu { max-width: 92vw; }
+    .menu .item { white-space: normal; }
+    .sub { position: static; border: 0; margin: 0 0 0 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar" id="bar">
+    <div id="pieceWrap">
+      <button id="pieceBtn" aria-haspopup="true"><span id="pieceName">Single notes</span><span aria-hidden="true">▾</span></button>
+      <div id="pieceMenu" class="menu hide" role="menu"></div>
+    </div>
+    <label id="modeWrap" class="hide">Mode <select id="selMode"><option value="bar">Practice bar</option><option value="song">Full song</option></select></label>
+    <label>Hand <select id="selHand"><option value="left">Left</option><option value="right" selected>Right</option><option value="both">Both</option><option value="mixed">Mixed</option></select></label>
+    <label>Show Notes <select id="selShow"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></label>
+    <label id="countWrap">Notes <select id="selCount"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <button id="btnPeek" title="Show the note name (counts as a miss)">Peek</button>
+    <button id="btnReview" aria-pressed="false" title="Practise only the notes you've missed">Review mistakes (0)</button>
+    <div id="counter">Correct: <span id="score">0</span></div>
+    <div id="setWrap">
+      <button id="setBtn" title="Settings" aria-haspopup="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+      <div id="setMenu" class="menu hide" role="menu"></div>
+    </div>
+  </div>
+  <div class="bar hide" id="tools">
+    <button id="btnReset" title="Reset highlight (R)"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/></svg>Reset</button>
+    <button id="btnZoomIn" title="Zoom in: fewer bars"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5M4.5 6.5h4M6.5 4.5v4"/></svg></button>
+    <span id="zoomLabel">2 bars</span>
+    <button id="btnZoomOut" title="Zoom out: more bars"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5M4.5 6.5h4"/></svg></button>
+    <button id="btnPrev" title="Previous bars (←)"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+    <span id="barLabel"></span>
+    <button id="btnNext" title="Next bars (→)"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div id="main">
+    <svg id="staff" viewBox="0 0 640 182" role="img" aria-label="Staff"></svg>
+    <div id="frame" class="hide"><div id="sheet" role="img" aria-label="Score"></div><div id="grip" class="grip" title="Drag to resize (double-click to reset)"></div></div>
+    <div id="letterbox" aria-live="polite"></div>
+    <div id="fb" aria-live="polite"></div>
+    <div id="kbFrame"><div id="keyboard"></div><div id="kbGrip" class="grip" title="Drag to resize the keys (double-click to reset)"></div></div>
+    <div id="legend">Keys: A W S E D F T G Y H U J K = C C# D D# E F F# G G# A A# B C. Space = peek at the note name.</div>
+  </div>
+  <div id="footer">Piano: <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (trimmed, mono). Clef glyphs: Noto Music (OFL 1.1). Notation: VexFlow (MIT). <span id="credit"></span> <span id="audioMode"></span></div>
+</div>
+<div id="start"><span>Tap, click or press any key to start</span></div>
+
+<!-- ===== Core model (pure, no DOM; unit-tested) ===== -->
+<script id="core">
+(function (root) {
+  const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  const PC_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const NATURAL_PC = [0, 2, 4, 5, 7, 9, 11];
+  function diatonicStep(letter, octave) { return octave * 7 + LETTERS.indexOf(letter); }
+  function makeNote(midi) {
+    const pc = ((midi % 12) + 12) % 12;
+    const octave = Math.floor(midi / 12) - 1;
+    const natural = NATURAL_PC.indexOf(pc) !== -1;
+    const letter = natural ? LETTERS[NATURAL_PC.indexOf(pc)] : null;
+    return { midi, name: PC_NAMES[pc] + octave, pitchClass: PC_NAMES[pc], letter, octave, natural,
+             step: natural ? diatonicStep(letter, octave) : null };
+  }
+  const CLEFS = { treble: { bottomStep: diatonicStep('E', 4) }, bass: { bottomStep: diatonicStep('G', 2) } };
+  function staffPosition(note, clef) { if (typeof note === 'number') note = makeNote(note); return note.step - CLEFS[clef].bottomStep; }
+  function ledgerPositions(p) { const out = []; for (let q = -2; q >= p; q -= 2) out.push(q); for (let q = 10; q <= p; q += 2) out.push(q); return out; }
+  function positionLetter(p, clef) { const s = CLEFS[clef].bottomStep + p; return LETTERS[((s % 7) + 7) % 7]; }
+  const HANDS = { right: { clef: 'treble', low: 60, high: 72, keyBase: 60 }, left: { clef: 'bass', low: 48, high: 60, keyBase: 48 } };
+  function naturalPool(hand) { const h = HANDS[hand], out = []; for (let m = h.low; m <= h.high; m++) if (makeNote(m).natural) out.push(m); return out; }
+  function randomSequence(hand, n, prev, rnd) {
+    rnd = rnd || Math.random;
+    const pool = naturalPool(hand), out = [];
+    for (let i = 0; i < n; i++) { const choices = pool.filter(m => m !== prev); const m = choices[Math.floor(rnd() * choices.length)]; out.push(makeNote(m)); prev = m; }
+    return out;
+  }
+  const KEY_OFFSETS = { KeyA: 0, KeyW: 1, KeyS: 2, KeyE: 3, KeyD: 4, KeyF: 5, KeyT: 6, KeyG: 7, KeyY: 8, KeyH: 9, KeyU: 10, KeyJ: 11, KeyK: 12 };
+  // Spelled name from a VexFlow key ("c#/4" -> "C#")
+  function keyLetter(k) { const p = k.split('/')[0]; return p[0].toUpperCase() + p.slice(1); }
+  root.SRCore = { LETTERS, PC_NAMES, CLEFS, HANDS, KEY_OFFSETS, diatonicStep, makeNote, staffPosition,
+                  ledgerPositions, positionLetter, naturalPool, randomSequence, keyLetter };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script src="samples.js"></script>
+<script src="vexflow.js"></script>
+
+<script>
+(function () {
+  const C = window.SRCore;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const params = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('sr.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('sr.' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const CATALOG = [
+    { id: 'bach-prelude-c-bwv846', composer: 'Bach', title: 'Prelude in C, BWV 846' },
+    { id: 'bach-invention-1-bwv772', composer: 'Bach', title: 'Invention No. 1, BWV 772' },
+    { id: 'beethoven-fur-elise-woo59', composer: 'Beethoven', title: 'Für Elise, WoO 59' },
+    { id: 'chopin-prelude-op28-4', composer: 'Chopin', title: 'Prelude in E minor, Op. 28 No. 4' },
+    { id: 'handel-passacaglia-hwv432', composer: 'Handel', title: 'Passacaglia in G minor, HWV 432' },
+    { id: 'haydn-sonata-hob16-27-1', composer: 'Haydn', title: 'Sonata in G, Hob. XVI:27, I' },
+    { id: 'mozart-sonata-k545-1', composer: 'Mozart', title: 'Sonata in C, K. 545, I' },
+    { id: 'satie-gymnopedie-1', composer: 'Satie', title: 'Gymnopédie No. 1' },
+    { id: 'scarlatti-sonata-k11', composer: 'Scarlatti', title: 'Sonata in C minor, K. 11' },
+    { id: 'tchaikovsky-wooden-soldiers-op39-5', composer: 'Tchaikovsky', title: 'March of the Wooden Soldiers, Op. 39 No. 5' }
+  ];
+
+  /* ---------- Settings (tick boxes) ---------- */
+  const TOUCH = matchMedia('(pointer: coarse)').matches;
+  const SETTINGS = [
+    ['kbNames', 'Note names on keyboard', false],
+    ['kbTarget', 'Highlight next key(s) on keyboard', false],
+    ['kbLetters', 'Computer key letters on keyboard', !TOUCH],
+    ['anim', 'Key press animation', true],
+    ['keyFx', 'Green / red flash on keys', true],
+    ['okLetters', 'Green letter above correct notes', true],
+    ['wrongMsg', 'Wrong-note message', true],
+    ['peekBtn', 'Peek button', TOUCH],
+    ['accomp', 'Other hand plays along (pieces)', true],
+    ['legend', 'Key legend under keyboard', !TOUCH]
+  ];
+  const SET = Object.assign(Object.fromEntries(SETTINGS.map(([k, , d]) => [k, d])), store.get('settings', {}));
+  function applySettings() {
+    const kb = $('keyboard');
+    kb.classList.toggle('names', SET.kbNames);
+    kb.classList.toggle('letters', SET.kbLetters);
+    $('kbFrame').classList.toggle('anim', SET.anim);
+    $('legend').style.display = SET.legend ? '' : 'none';
+    $('btnPeek').style.display = SET.peekBtn && state.view === 'single' ? 'inline-flex' : 'none';
+    if (!SET.wrongMsg) $('fb').textContent = '';
+    paintKeys();
+  }
+  function buildSettings() {
+    $('setMenu').innerHTML = SETTINGS.map(([k, label]) => `<label><input type="checkbox" data-k="${k}"${SET[k] ? ' checked' : ''}>${label}</label>`).join('') +
+      '<div class="note">Drag a dashed corner to resize the score or keys. Double-click it to reset.</div>';
+    $('setMenu').querySelectorAll('input').forEach(i => i.addEventListener('change', () => { SET[i.dataset.k] = i.checked; store.set('settings', SET); applySettings(); }));
+  }
+
+  /* ---------- Audio engine (low latency) ---------- */
+  const AudioEngine = {
+    ctx: null, samples: [], mode: 'loading', master: null, offset: 0.012,
+    init() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { this.mode = 'none'; return Promise.resolve(); }
+      try { this.ctx = new AC({ latencyHint: 0 }); } catch (e) { this.ctx = new AC(); }
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.8;
+      this.master.connect(this.ctx.destination);
+      // A silent, always-running source keeps the audio device awake so the first note isn't late.
+      try { const k = this.ctx.createConstantSource(), z = this.ctx.createGain(); z.gain.value = 0; k.connect(z).connect(this.ctx.destination); k.start(); } catch (e) {}
+      if (params.has('synth')) { this.mode = 'synth'; return Promise.resolve(); }
+      const jobs = Object.entries(window.SR_SAMPLES || {}).map(([midi, b64]) => {
+        const bin = atob(b64), buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        return new Promise((res, rej) => this.ctx.decodeAudioData(buf.buffer, res, rej))
+          .then(buffer => ({ midi: +midi, buffer, start: this.onset(buffer) })).catch(() => null);
+      });
+      return Promise.all(jobs).then(list => {
+        this.samples = list.filter(Boolean).sort((a, b) => a.midi - b.midi);
+        this.mode = this.samples.length ? 'samples' : 'synth';
+      });
+    },
+    // Skip the mp3 encoder padding / silence before the attack.
+    onset(buffer) {
+      const d = buffer.getChannelData(0), n = Math.min(d.length, buffer.sampleRate * 0.1);
+      for (let i = 0; i < n; i++) if (Math.abs(d[i]) > 0.01) return Math.max(0, i - 32) / buffer.sampleRate;
+      return 0;
+    },
+    unlock() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); },
+    play(midi, vel) {
+      if (!this.ctx) return;
+      this.unlock();
+      if (this.mode === 'samples') this.playSample(midi, vel || 1); else this.playSynth(midi, vel || 1);
+    },
+    playSample(midi, vel) {
+      let best = this.samples[0];
+      for (const s of this.samples) if (Math.abs(s.midi - midi) < Math.abs(best.midi - midi)) best = s;
+      const src = this.ctx.createBufferSource();
+      src.buffer = best.buffer;
+      src.playbackRate.value = Math.pow(2, (midi - best.midi) / 12);
+      const g = this.ctx.createGain(); g.gain.value = vel;
+      src.connect(g).connect(this.master);
+      src.start(0, best.start);
+    },
+    playSynth(midi, vel) {
+      const t = this.ctx.currentTime, f = 440 * Math.pow(2, (midi - 69) / 12);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35 * vel, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      g.connect(this.master);
+      [[1, 'triangle', 1], [2, 'sine', 0.3], [3, 'sine', 0.12]].forEach(([mult, type, amp]) => {
+        const o = this.ctx.createOscillator(), og = this.ctx.createGain();
+        o.type = type; o.frequency.value = f * mult; og.gain.value = amp;
+        o.connect(og).connect(g); o.start(t); o.stop(t + 1.7);
+      });
+    }
+  };
+
+  /* ---------- Input abstraction (computer keys, screen keys, later Web MIDI) ----------
+     emit(midi, source, exact): exact=true means the octave matters (e.g. a MIDI keyboard). */
+  const Input = { listeners: [], onNote(fn) { this.listeners.push(fn); }, emit(midi, source, exact) { let r = null; this.listeners.forEach(fn => { const x = fn(midi, source, !!exact); if (x) r = x; }); return r; } };
+
+  /* ---------- State ---------- */
+  const state = {
+    view: 'single', hand: store.get('hand', 'right'), count: 1, showMode: store.get('show2', 'auto'), showNotes: true, setClef: 'treble', review: false, tries: 0, peek: false, score: 0, started: false, timers: [],
+    // single-notes
+    notes: [], idx: 0, busy: false,
+    // pieces
+    piece: null, pieceId: null, mode: store.get('mode', 'bar'), zoom: store.get('zoom', 2), viewStart: 0, steps: [], step: 0,
+    scale: store.get('scale', 1.25), pending: null, kbKW: store.get('kbKW', null)
+  };
+  const ZOOMS = [1, 2, 3, 4, 6, 8];
+
+  /* ---------- Stage 1 staff rendering ---------- */
+  const G = { W: 640, S: 20, bottomY: 136, x0: 10, x1: 588, notesX0: 120, notesX1: 570, labelX: 598 };
+  const posY = p => G.bottomY - p * G.S / 2;
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(SVGNS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function renderStaff(notes, clef, opts) {
+    opts = opts || {};
+    const svg = $('staff');
+    const fx = svg.querySelector('.fx') || el('g', { class: 'fx' });
+    svg.textContent = '';
+    for (let i = 0; i < 5; i++) el('line', { x1: G.x0, x2: G.x1, y1: posY(i * 2), y2: posY(i * 2), stroke: '#000', 'stroke-width': 1 }, svg);
+    el('line', { x1: G.x0, x2: G.x0, y1: posY(8), y2: posY(0), stroke: '#000', 'stroke-width': 1 }, svg);
+    el('line', { x1: G.x1, x2: G.x1, y1: posY(8), y2: posY(0), stroke: '#000', 'stroke-width': 1 }, svg);
+    const sc = G.S / 250;
+    el('path', { d: window.SR_GLYPHS[clef], fill: '#000', class: 'clef', transform: `translate(${G.x0 + 12},${G.bottomY}) scale(${sc},${-sc})` }, svg);
+    if (opts.showLabels) {
+      const h = C.HANDS[clef === 'treble' ? 'right' : 'left'];
+      const lo = Math.min(0, C.staffPosition(h.low, clef)), hi = Math.max(8, C.staffPosition(h.high, clef));
+      for (let p = lo; p <= hi; p++) {
+        const t = el('text', { x: G.labelX + (p % 2 ? 14 : 0), y: posY(p) + 4, class: 'label', 'data-pos': p }, svg);
+        t.textContent = C.positionLetter(p, clef);
+      }
+    }
+    const n = notes.length, span = (G.notesX1 - G.notesX0) / Math.max(n, 1);
+    notes.forEach((note, i) => {
+      const x = G.notesX0 + span * (i + 0.5), p = C.staffPosition(note, clef), y = posY(p);
+      const g = el('g', { class: 'note-group', 'data-index': i, 'data-midi': note.midi, 'data-pos': p, 'data-x': x }, svg);
+      if (n > 1 && i === opts.current) el('rect', { x: x - 26, y: posY(11.5), width: 52, height: posY(-3.5) - posY(11.5), rx: 4, class: 'target-bg' }, g);
+      C.ledgerPositions(p).forEach(q => el('line', { x1: x - 17, x2: x + 17, y1: posY(q), y2: posY(q), stroke: '#000', 'stroke-width': 1, class: 'ledger' }, g));
+      let cls = 'note';
+      if (i < opts.current) cls += ' done';
+      if (i === opts.current && opts.wrong) cls += ' wrong';
+      const ng = el('g', { class: cls }, g);
+      el('ellipse', { cx: x, cy: y, rx: 9.4, ry: 6.6, transform: `rotate(-20 ${x} ${y})`, 'stroke-width': 0 }, ng);
+      const up = p < 4, stemX = up ? x + 8.8 : x - 8.8;
+      el('line', { x1: stemX, x2: stemX, y1: y + (up ? -1 : 1), y2: y + (up ? -3.5 : 3.5) * G.S, 'stroke-width': 1.3 }, ng);
+    });
+    svg.appendChild(fx);
+  }
+  // Green letter above a correctly played note, shown for one second.
+  function okLetter(svg, x, y, text) {
+    if (!SET.okLetters) return;
+    svg.querySelectorAll('.ok-letter').forEach(o => { if (Math.abs(+o.getAttribute('x') - x) < 12) o.remove(); });
+    const t = el('text', { x, y, class: 'ok-letter' }, svg);
+    t.textContent = text;
+    setTimeout(() => t.remove(), 1000);
+  }
+
+  /* ---------- On-screen keyboard ---------- */
+  const KEY_ORDER = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK'];
+  const keyEls = {};
+  function keyBase() {
+    if (state.view === 'single') return state.setClef === 'bass' ? 48 : 60;
+    const s = state.steps[state.step];
+    const req = s ? s.req.filter(r => !r.done) : [];
+    if (!req.length) return state.hand === 'left' ? 48 : 60;
+    return 12 * Math.floor(Math.min(...req.map(r => r.midi)) / 12);
+  }
+  // Key size follows the screen: small on desktop, large and touch-friendly on phones/tablets.
+  // state.kbKW (dragged by the user) overrides the automatic key width.
+  function buildKeyboard() {
+    const kb = $('keyboard'), touch = TOUCH;
+    const avail = $('main').clientWidth - 24;
+    const autoKW = touch ? Math.max(36, Math.min(96, Math.floor(avail / 8))) : 36;
+    const KW = Math.max(24, Math.min(state.kbKW || autoKW, Math.floor(avail / 8))), STEP = KW - 1;
+    const tall = state.kbKW ? KW * 3.1 : (touch ? Math.min(230, KW * 2.9) : 112);
+    const BW = Math.round(KW * 0.62), WH = Math.round(Math.max(80, Math.min(tall, touch ? innerHeight * (state.kbKW ? 0.4 : 0.26) : 400)));
+    kb.textContent = '';
+    kb.style.height = WH + 'px';
+    let wi = 0;
+    KEY_ORDER.forEach((code, off) => {
+      const black = [1, 3, 6, 8, 10].indexOf(off) !== -1;
+      const d = document.createElement('div');
+      d.className = 'key ' + (black ? 'black' : 'white');
+      d.innerHTML = `<span class="nm">${C.PC_NAMES[off % 12]}</span><span class="kc">${code.slice(3)}</span>`;
+      d.style.left = (black ? wi * STEP - Math.round(BW / 2) : wi * STEP) + 'px';
+      d.style.width = (black ? BW : KW) + 'px';
+      d.style.height = (black ? Math.round(WH * 0.6) : WH) + 'px';
+      if (!black) wi++;
+      d.addEventListener('pointerdown', e => { e.preventDefault(); if (!state.started) return start(); pressKey(off, 'screen'); });
+      kb.appendChild(d);
+      keyEls[off] = d;
+    });
+    kb.style.width = ((wi - 1) * STEP + KW) + 'px';
+    paintKeys();
+  }
+  // One press from the computer keyboard or a screen tap: animate, play, then flash green/red.
+  function pressKey(off, source) {
+    flashOff(off);
+    const r = Input.emit(keyBase() + off, source);
+    keyFx(off, r);
+  }
+  function keyFx(off, r) {
+    const k = keyEls[off]; if (!k || !SET.keyFx || !r) return;
+    k.classList.remove('ok', 'bad'); void k.offsetWidth;
+    k.classList.add(r === 'ok' ? 'ok' : 'bad');
+    clearTimeout(k._f); k._f = setTimeout(() => k.classList.remove('ok', 'bad'), 320);
+  }
+  // Which keys to highlight: the note(s) still to play, mapped onto the one-octave keyboard.
+  function paintKeys() {
+    let offs = [];
+    if (SET.kbTarget && state.started) {
+      if (state.view === 'single') {
+        const t = state.notes[state.idx];
+        if (t && !state.busy) offs = [t.midi - keyBase()];
+      } else {
+        const s = state.steps[state.step];
+        if (s && !state.busy) offs = s.req.filter(r => !r.done).map(r => ((r.midi % 12) + 12) % 12);
+      }
+    }
+    Object.keys(keyEls).forEach(o => keyEls[o].classList.toggle('target', offs.indexOf(+o) !== -1));
+  }
+  let kbW = 0;
+  window.addEventListener('resize', () => { const w = $('main').clientWidth; if (w !== kbW) { kbW = w; buildKeyboard(); } });
+  function flashOff(off) {
+    const k = keyEls[off]; if (!k) return;
+    k.classList.add('active', 'down');
+    clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('active', 'down'), 130);
+  }
+  /* Keyboard frame: drag the corner to change key size */
+  (function kbGrip() {
+    const g = $('kbGrip'); let sx, kw0;
+    g.addEventListener('pointerdown', e => { e.preventDefault(); g.setPointerCapture(e.pointerId); sx = e.clientX; kw0 = keyEls[0].offsetWidth; $('kbFrame').classList.add('resizing'); });
+    g.addEventListener('pointermove', e => {
+      if (!g.hasPointerCapture(e.pointerId)) return;
+      const kw = Math.round(kw0 + (e.clientX - sx) / 8);
+      if (kw !== state.kbKW) { state.kbKW = kw; buildKeyboard(); }
+    });
+    g.addEventListener('pointerup', () => { $('kbFrame').classList.remove('resizing'); state.kbKW = keyEls[0].offsetWidth; store.set('kbKW', state.kbKW); if (state.dims && state.view === 'piece') sizeFrame(...state.dims); });
+    g.addEventListener('dblclick', () => { state.kbKW = null; store.set('kbKW', null); buildKeyboard(); if (state.dims && state.view === 'piece') sizeFrame(...state.dims); });
+  })();
+
+  function clearTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
+  function later(fn, ms) { state.timers.push(setTimeout(fn, ms)); }
+
+  /* ================= Stage 1: single notes ================= */
+  /* Learning features (see research/possible-additions.md):
+     - each note has a Leitner box: right first time moves it up and pushes its next review further out;
+       a miss sends it back to box 0 and onto the mistakes list (spaced review + error log)
+     - Show Notes "Auto": names fade for a note after FADE_AFTER first-time-right answers in a row;
+       Space = peek (counts as a miss)
+     - Hand "Mixed": treble and bass interleaved, sometimes on the same line/space to contrast them
+     - wrong notes are named; after two wrong tries the answer is shown */
+  const BOX_MS = [0, 30e3, 2 * 60e3, 10 * 60e3, 60 * 60e3, 24 * 3600e3, 3 * 24 * 3600e3];
+  const FADE_AFTER = 3;
+  const stats = store.get('stats', {});        // "treble:60" -> {b, due, streak, ok, miss}
+  let mistakes = store.get('mistakes', []);    // ["treble:60", ...]
+  const nk = (clef, midi) => clef + ':' + midi;
+  const st = k => stats[k] || (stats[k] = { b: 0, due: 0, streak: 0, ok: 0, miss: 0 });
+  function saveLearning() { store.set('stats', stats); store.set('mistakes', mistakes); updateReview(); }
+
+  function chooseClef() {
+    if (state.hand === 'left') return 'bass';
+    if (state.hand === 'right') return 'treble';
+    return Math.random() < 0.5 ? 'treble' : 'bass';
+  }
+  function weight(clef, midi, now) {
+    const s = stats[nk(clef, midi)];
+    if (!s) return 3;                           // never seen
+    let w = s.due <= now ? (s.b === 0 ? 4 : 2) : 0.25 / (s.b + 1);
+    if (mistakes.indexOf(nk(clef, midi)) !== -1) w *= 2;
+    return w;
+  }
+  function pickSet() {
+    const now = Date.now(), out = [];
+    let prevClef = state.setClef, prev = state.notes.length ? state.notes[state.notes.length - 1] : null;
+    let clef = chooseClef();
+    if (state.review) {
+      const ks = mistakes.filter(k => state.hand === 'mixed' || k.split(':')[0] === C.HANDS[state.hand === 'left' ? 'left' : 'right'].clef);
+      if (!ks.length) { state.review = false; updateReview(); }
+      else {
+        for (let i = 0; i < state.count; i++) {
+          const opts = ks.filter(k => !prev || k !== nk(state.setClef, prev.midi) || ks.length === 1);
+          const k = opts[Math.floor(Math.random() * opts.length)];
+          const [c, m] = k.split(':');
+          if (i === 0) clef = c;
+          if (c !== clef) continue;
+          out.push(C.makeNote(+m)); prev = out[out.length - 1];
+        }
+        if (out.length) return { clef, notes: out };
+      }
+    }
+    const pool = C.naturalPool(clef === 'bass' ? 'left' : 'right');
+    for (let i = 0; i < state.count; i++) {
+      let cand = pool.filter(m => !prev || m !== prev.midi);
+      // Interleaving: after a clef change, sometimes ask for the note on the same line/space
+      if (i === 0 && prev && prevClef && prevClef !== clef && Math.random() < 0.35) {
+        const pos = C.staffPosition(prev.midi, prevClef);
+        const same = cand.filter(m => C.staffPosition(m, clef) === pos);
+        if (same.length) cand = same;
+      }
+      const ws = cand.map(m => weight(clef, m, now)), tot = ws.reduce((a, b) => a + b, 0);
+      let r = Math.random() * tot, j = 0;
+      while (j < cand.length - 1 && (r -= ws[j]) > 0) j++;
+      out.push(C.makeNote(cand[j])); prev = out[out.length - 1];
+    }
+    return { clef, notes: out };
+  }
+  // Are the note names shown for the current note?
+  function namesShown() {
+    if (state.showMode === 'on') return true;
+    if (state.showMode === 'off') return state.peek;
+    const t = state.notes[state.idx];
+    if (!t) return false;
+    return state.peek || st(nk(state.setClef, t.midi)).streak < FADE_AFTER;
+  }
+  function renderSingle(wrong) {
+    const show = namesShown();
+    renderStaff(state.notes, state.setClef, { current: state.idx, showLabels: show, wrong });
+    const t = state.notes[state.idx];
+    setLetters(t ? [t.letter] : [], wrong, show);
+    $('score').textContent = state.score;
+    paintKeys();
+  }
+  function feedback(text) { $('fb').textContent = SET.wrongMsg ? text || '' : ''; }
+  function playSequence(notes) { notes.forEach((n, i) => later(() => AudioEngine.play(n.midi), i * 330)); }
+  function newSet() {
+    clearTimers();
+    const set = pickSet();
+    state.setClef = set.clef; state.notes = set.notes;
+    state.idx = 0; state.busy = false; state.tries = 0; state.peek = false;
+    feedback('');
+    renderSingle();
+    if (state.started) playSequence(state.notes);
+  }
+  function record(target) {
+    const k = nk(state.setClef, target.midi), s = st(k), clean = state.tries === 0 && !state.peek;
+    if (clean) {
+      s.ok++; s.streak++; s.b = Math.min(s.b + 1, BOX_MS.length - 1); s.due = Date.now() + BOX_MS[s.b];
+      if (state.review || s.streak >= 2) mistakes = mistakes.filter(x => x !== k);
+    } else {
+      s.miss++; s.streak = 0; s.b = 0; s.due = Date.now();
+      if (mistakes.indexOf(k) === -1) mistakes.push(k);
+    }
+    saveLearning();
+  }
+  function peek() {
+    if (state.view !== 'single' || state.peek || !state.notes[state.idx]) return;
+    state.peek = true; renderSingle();
+  }
+  function singleNote(midi) {
+    AudioEngine.play(midi);
+    if (state.busy) return null;
+    const target = state.notes[state.idx];
+    if (!target) return null;
+    if (midi === target.midi) {
+      record(target);
+      state.score++; state.idx++; state.tries = 0; state.peek = false;
+      feedback('');
+      renderSingle();
+      const g = $('staff').querySelector(`.note-group[data-index="${state.idx - 1}"]`);
+      const top = Math.min(g.getBBox().y, posY(8)) - 8;
+      okLetter($('staff').querySelector('.fx'), +g.dataset.x, top, target.letter);
+      if (state.idx >= state.notes.length) { state.busy = true; paintKeys(); later(newSet, 350); }
+      return 'ok';
+    } else {
+      state.tries++;
+      const played = C.makeNote(midi).pitchClass;
+      feedback(state.tries >= 2 ? `You played ${played}. It's ${target.letter}.` : `You played ${played}.`);
+      renderSingle(true);
+      clearTimeout(state.wrongT);
+      state.wrongT = setTimeout(() => renderSingle(false), 250);
+      return 'bad';
+    }
+  }
+  function updateReview() {
+    const b = $('btnReview'); if (!b) return;
+    b.textContent = `Review mistakes (${mistakes.length})`;
+    b.disabled = !mistakes.length && !state.review;
+    b.setAttribute('aria-pressed', state.review ? 'true' : 'false');
+  }
+
+  /* ================= Stage 2: pieces ================= */
+  const VF = window.Vex && Vex.Flow;
+  const KEYSPEC = { '-7': 'Cb', '-6': 'Gb', '-5': 'Db', '-4': 'Ab', '-3': 'Eb', '-2': 'Bb', '-1': 'F', '0': 'C', '1': 'G', '2': 'D', '3': 'A', '4': 'E', '5': 'B', '6': 'F#', '7': 'C#' };
+  const cache = {};
+  function loadPiece(id) {
+    if (cache[id]) return Promise.resolve(cache[id]);
+    return fetch('pieces/' + id + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (cache[id] = d));
+  }
+  function selectPiece(id) {
+    closeMenu();
+    clearTimers(); state.busy = false;
+    if (!id) { setView('single'); return; }
+    const entry = CATALOG.find(c => c.id === id);
+    $('pieceName').textContent = entry.composer + ' – ' + entry.title;
+    state.pieceId = id;
+    setView('piece');
+    $('sheet').innerHTML = '<div id="msg">Loading…</div>';
+    loadPiece(id).then(d => {
+      if (state.pieceId !== id) return;
+      state.piece = d; state.viewStart = 0;
+      $('credit').textContent = 'Score: ' + d.source.license.replace(/ \(.*\)/, '') + ', ' + (/imslp/i.test(d.source.url) ? 'Pierre Gouin via IMSLP' : 'Mutopia Project') + '.';
+      renderPiece();
+    }).catch(() => { $('sheet').innerHTML = '<div id="msg">Could not load this piece.</div>'; });
+  }
+
+  // Build StaveNotes for one hand of one measure.
+  function buildHand(events, clef, show, abs) {
+    const notes = [], ties = [], tuplets = [];
+    let run = [];
+    events.forEach((e, i) => {
+      const rest = !!e.r;
+      const n = new VF.StaveNote({ clef, keys: rest ? [clef === 'treble' ? 'b/4' : 'd/3'] : e.k, duration: e.d + 'd'.repeat(e.x) + (rest ? 'r' : ''), auto_stem: true });
+      if (e.x) VF.Dot.buildAndAttach([n], { all: true });
+      if (show && !rest && e.a.some(Boolean)) {
+        const txt = [...new Set(e.k.map(C.keyLetter))].reverse().join('\n');
+        const a = new VF.Annotation(txt).setFont('Arial', 10).setVerticalJustification(VF.Annotation.VerticalJustify.BOTTOM);
+        n.addModifier(a, 0);
+      }
+      n._ev = e; n._abs = abs + e.o;
+      notes.push(n);
+      if (e.t) { run.push(n); if (run.length === 3) { tuplets.push(run); run = []; } } else run = [];
+      if (e.tie && events[i + 1] && !events[i + 1].r) ties.push([i, i + 1]);
+    });
+    return { notes, ties, tuplets };
+  }
+
+  function measureWeight(m) { return Math.max(150, Math.min(460, 70 + 24 * Math.max(m.r.length, m.l.length))); }
+
+  function renderPiece() {
+    const d = state.piece; if (!d || !VF) return;
+    clearTimers(); state.busy = false;
+    const ms = d.measures, nBars = Math.min(state.zoom, ms.length - state.viewStart);
+    const view = ms.slice(state.viewStart, state.viewStart + nBars);
+    const perLine = Math.min(state.zoom, 4), lines = [];
+    for (let i = 0; i < view.length; i += perLine) lines.push(view.slice(i, i + perLine));
+    const keySpec = KEYSPEC[String(d.sharps || 0)] || 'C';
+    const ksW = 14 * Math.abs(d.sharps || 0);
+    const header = m => 50 + ksW + (m === ms[0] ? 34 : 0);
+    const lineW = lines.map(l => l.reduce((s, m, i) => s + measureWeight(m) + (i === 0 ? header(m) : 0), 0));
+    const W = Math.max(...lineW) + 20, LH = 300, H = lines.length * LH + 10;
+    const host = $('sheet'); host.innerHTML = '';
+    const renderer = new VF.Renderer(host, VF.Renderer.Backends.SVG);
+    renderer.resize(W, H);
+    const ctx = renderer.getContext();
+    const svg = host.querySelector('svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+    svg.style.width = '100%'; svg.style.height = '100%';
+    const bg = document.createElementNS(SVGNS, 'g'); svg.appendChild(bg);   // highlight layer (behind notes)
+    const fx = document.createElementNS(SVGNS, 'g');                        // green letters (on top)
+    const placed = [];  // {note, hand, ts, bs}
+    lines.forEach((line, li) => {
+      const fit = (W - 20) / lineW[li];
+      let x = 10;
+      const yT = li * LH + 50, yB = yT + 120;
+      line.forEach((m, mi) => {
+        const w = (measureWeight(m) + (mi === 0 ? header(m) : 0)) * fit;
+        const ts = new VF.Stave(x, yT, w), bs = new VF.Stave(x, yB, w);
+        if (mi === 0) {
+          ts.addClef('treble').addKeySignature(keySpec); bs.addClef('bass').addKeySignature(keySpec);
+          if (m === ms[0]) { ts.addTimeSignature(d.timeSignature); bs.addTimeSignature(d.timeSignature); }
+        }
+        if (m === ms[ms.length - 1]) { ts.setEndBarType(VF.Barline.type.END); bs.setEndBarType(VF.Barline.type.END); }
+        ts.setMeasure(m.n);
+        const sx = Math.max(ts.getNoteStartX(), bs.getNoteStartX()); ts.setNoteStartX(sx); bs.setNoteStartX(sx);
+        ts.setContext(ctx).draw(); bs.setContext(ctx).draw();
+        if (mi === 0) {
+          new VF.StaveConnector(ts, bs).setType('brace').setContext(ctx).draw();
+          new VF.StaveConnector(ts, bs).setType('singleLeft').setContext(ctx).draw();
+        }
+        new VF.StaveConnector(ts, bs).setType(m === ms[ms.length - 1] ? 'boldDoubleRight' : 'singleRight').setContext(ctx).draw();
+        const R = buildHand(m.r, 'treble', state.showNotes, m.s), L = buildHand(m.l, 'bass', state.showNotes, m.s);
+        const tup = [...R.tuplets, ...L.tuplets].map(t => new VF.Tuplet(t));
+        const mk = ns => new VF.Voice({ num_beats: Math.max(1, Math.round(m.len * 16)), beat_value: 64 }).setMode(VF.Voice.Mode.SOFT).addTickables(ns);
+        const vR = mk(R.notes), vL = mk(L.notes);
+        try { VF.Accidental.applyAccidentals([vR], keySpec); VF.Accidental.applyAccidentals([vL], keySpec); } catch (e) {}
+        const groups = /\/2$/.test(d.timeSignature) ? [new VF.Fraction(1, 4)] : VF.Beam.getDefaultBeamGroups(d.timeSignature);
+        const beams = [...VF.Beam.generateBeams(R.notes, { groups }), ...VF.Beam.generateBeams(L.notes, { groups })];
+        new VF.Formatter().joinVoices([vR]).joinVoices([vL]).format([vR, vL], ts.getNoteEndX() - sx - 14);
+        vR.draw(ctx, ts); vL.draw(ctx, bs);
+        beams.forEach(b => b.setContext(ctx).draw());
+        tup.forEach(t => t.setContext(ctx).draw());
+        [[R, ts], [L, bs]].forEach(([H, st]) => H.ties.forEach(([a, b]) => {
+          const n = H.notes[a]._ev.k.length;
+          new VF.StaveTie({ first_note: H.notes[a], last_note: H.notes[b], first_indices: [...Array(n).keys()], last_indices: [...Array(n).keys()] }).setContext(ctx).draw();
+        }));
+        R.notes.forEach(n => placed.push({ note: n, hand: 'right', ts, bs }));
+        L.notes.forEach(n => placed.push({ note: n, hand: 'left', ts, bs }));
+        x += w;
+      });
+    });
+    svg.appendChild(fx);
+    state.svg = { svg, bg, fx };
+    buildSteps(placed);
+    const last = state.viewStart + nBars;
+    $('barLabel').textContent = `Bars ${view[0].n}–${view[view.length - 1].n} / ${ms[ms.length - 1].n}`;
+    $('btnPrev').disabled = state.viewStart <= 0;
+    $('btnNext').disabled = last >= ms.length;
+    sizeFrame(W, H);
+  }
+
+  function noteEl(n) { return document.getElementById('vf-' + n.getAttribute('id')); }
+
+  function buildSteps(placed) {
+    const active = h => state.hand === 'both' || state.hand === h;
+    const map = new Map(), others = [];
+    placed.forEach(p => {
+      const e = p.note._ev; if (e.r) return;
+      const el = noteEl(p.note);
+      if (!active(p.hand)) { if (el) el.classList.add('inactive'); e.m.forEach((m, i) => { if (e.a[i]) others.push({ t: p.note._abs, midi: m }); }); return; }
+      const t = Math.round(p.note._abs * 48) / 48;
+      e.m.forEach((m, i) => {
+        if (!e.a[i]) return;
+        if (!map.has(t)) map.set(t, { t, req: [], notes: new Set(), boxes: [] });
+        const s = map.get(t);
+        s.req.push({ midi: m, letter: C.keyLetter(e.k[i]), done: false, note: p.note, hand: p.hand });
+        s.notes.add(p.note);
+        s.boxes.push(p);
+      });
+    });
+    const steps = [...map.values()].sort((a, b) => a.t - b.t);
+    others.forEach(o => {   // accompaniment from the hand not being practised
+      let k = 0; while (k + 1 < steps.length && steps[k + 1].t <= o.t + 1e-6) k++;
+      if (steps[k]) (steps[k].acc = steps[k].acc || []).push({ midi: o.midi, dt: Math.max(0, o.t - steps[k].t) });
+    });
+    state.steps = steps; state.step = 0;
+    paintSteps();
+  }
+
+  function paintSteps(wrong) {
+    const S = state.svg; if (!S) return;
+    S.bg.textContent = '';
+    state.steps.forEach((s, i) => s.notes.forEach(n => {
+      const el = noteEl(n); if (!el) return;
+      el.classList.toggle('done', i < state.step || (i === state.step && s.req.filter(r => r.note === n).every(r => r.done)));
+      el.classList.toggle('wrong', i === state.step && !!wrong);
+    }));
+    const s = state.steps[state.step];
+    if (s) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      s.boxes.forEach(p => {
+        const bb = p.note.getBoundingBox(); if (!bb) return;
+        x0 = Math.min(x0, bb.getX()); x1 = Math.max(x1, bb.getX() + bb.getW());
+        const st = p.hand === 'right' ? p.ts : p.bs;
+        y0 = Math.min(y0, st.getYForLine(0) - 30, bb.getY() - 6); y1 = Math.max(y1, st.getYForLine(4) + 30, bb.getY() + bb.getH() + 6);
+      });
+      if (x0 < Infinity) el('rect', { x: x0 - 6, y: y0, width: x1 - x0 + 12, height: y1 - y0, rx: 4, fill: '#eee' }, S.bg);
+      setLetters(s.req.filter(r => !r.done).map(r => r.letter), wrong);
+    } else setLetters([]);
+    $('score').textContent = state.score;
+    paintKeys();
+  }
+
+  function okOnScore(req) {
+    const S = state.svg, bb = req.note.getBoundingBox(); if (!S || !bb) return;
+    const st = req.hand === 'right' ? state.steps[state.step].boxes.find(p => p.note === req.note).ts : null;
+    const top = Math.min(bb.getY(), st ? st.getYForLine(0) : bb.getY()) - 10;
+    okLetter(S.fx, bb.getX() + bb.getW() / 2, top, req.letter);
+  }
+
+  function pieceNote(midi, source, exact) {
+    const s = state.steps[state.step];
+    if (!s || state.busy) { AudioEngine.play(midi); return null; }
+    const pc = ((midi % 12) + 12) % 12;
+    const hit = s.req.filter(r => !r.done && (exact ? r.midi === midi : r.midi % 12 === pc));
+    if (!hit.length) {
+      AudioEngine.play(midi);
+      paintSteps(true);
+      clearTimeout(state.wrongT); state.wrongT = setTimeout(() => paintSteps(false), 250);
+      return 'bad';
+    }
+    hit.forEach(r => { r.done = true; AudioEngine.play(r.midi); state.score++; okOnScore(r); });
+    if (s.req.every(r => r.done)) {
+      (SET.accomp ? s.acc || [] : []).forEach(a => {
+        const ms = a.dt * 60000 / (state.piece.tempoBpm || 80);
+        if (ms < 5) AudioEngine.play(a.midi, 0.6); else later(() => AudioEngine.play(a.midi, 0.6), ms);
+      });
+      state.step++;
+      if (state.step >= state.steps.length) { viewDone(); return 'ok'; }
+    }
+    paintSteps();
+    return 'ok';
+  }
+
+  function viewDone() {
+    paintSteps();
+    state.busy = true; paintKeys();
+    const ms = state.piece.measures;
+    if (state.mode === 'bar') { later(resetView, 500); return; }
+    if (state.viewStart + state.zoom < ms.length) { later(() => { state.busy = false; state.viewStart += state.zoom; renderPiece(); }, 400); return; }
+    setLetters(['Done']);
+    later(() => { state.busy = false; state.viewStart = 0; renderPiece(); }, 1500);
+  }
+  function resetView() {
+    clearTimers(); state.busy = false;
+    state.steps.forEach(s => s.req.forEach(r => (r.done = false)));
+    state.step = 0; paintSteps();
+  }
+  function moveView(dir) {
+    if (!state.piece) return;
+    const n = state.piece.measures.length;
+    const v = Math.max(0, Math.min(n - 1, state.viewStart + dir * state.zoom));
+    if (v === state.viewStart) return;
+    state.viewStart = v; state.busy = false; renderPiece();
+  }
+  function setZoom(dir) {
+    const i = Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(state.zoom) + dir));
+    if (ZOOMS[i] === state.zoom) return;
+    state.zoom = ZOOMS[i]; store.set('zoom', state.zoom);
+    updateZoomUI(); if (state.piece) renderPiece();
+  }
+  function updateZoomUI() {
+    $('zoomLabel').textContent = state.zoom + (state.zoom === 1 ? ' bar' : ' bars');
+    $('btnZoomIn').disabled = state.zoom === ZOOMS[0];
+    $('btnZoomOut').disabled = state.zoom === ZOOMS[ZOOMS.length - 1];
+  }
+  function replayStep() {
+    const s = state.steps[state.step];
+    if (s) s.req.filter(r => !r.done).forEach(r => AudioEngine.play(r.midi));
+  }
+
+  /* ---------- Resizable score frame: drag scales the music ---------- */
+  function sizeFrame(W, H) {
+    state.dims = [W, H];
+    const max = $('main').clientWidth - 20;
+    let s = Math.min(state.scale, max / W);
+    if (matchMedia('(pointer: coarse)').matches) {
+      // On touch screens, keep the score, letter box and keyboard on one screen.
+      const top = $('frame').getBoundingClientRect().top + scrollY;
+      const below = $('keyboard').offsetHeight + 120;
+      s = Math.min(s, Math.max(180, innerHeight - top - below) / H);
+    }
+    $('frame').style.width = Math.round(W * s) + 'px';
+    $('frame').style.height = Math.round(H * s) + 'px';
+  }
+  (function grip() {
+    const g = $('grip'); let sx, sy, w0;
+    g.addEventListener('pointerdown', e => { e.preventDefault(); g.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; w0 = $('frame').offsetWidth; });
+    g.addEventListener('pointermove', e => {
+      if (!g.hasPointerCapture(e.pointerId) || !state.dims) return;
+      const [W, H] = state.dims;
+      const dw = Math.max(e.clientX - sx, (e.clientY - sy) * W / H);
+      state.scale = Math.max(0.4, Math.min(4, (w0 + dw) / W));
+      sizeFrame(W, H);
+    });
+    g.addEventListener('pointerup', () => store.set('scale', state.scale));
+    g.addEventListener('dblclick', () => { state.scale = 1.25; store.set('scale', 1.25); if (state.dims) sizeFrame(...state.dims); });
+    window.addEventListener('resize', () => setTimeout(() => { if (state.dims && state.view === 'piece') sizeFrame(...state.dims); }, 0));
+  })();
+
+  /* ---------- Shared ---------- */
+  function setLetters(list, wrong, show) {
+    const lb = $('letterbox');
+    lb.textContent = list.join(' ');
+    lb.classList.toggle('hidden', !(show === undefined ? state.showNotes : show) || !list.length);
+    lb.classList.toggle('wrong', !!wrong);
+  }
+  function setView(v) {
+    state.view = v;
+    const single = v === 'single';
+    $('staff').classList.toggle('hide', !single);
+    $('countWrap').classList.toggle('hide', !single);
+    $('frame').classList.toggle('hide', single);
+    $('tools').classList.toggle('hide', single);
+    $('modeWrap').classList.toggle('hide', single);
+    const ob = $('selHand').querySelector('[value=both]'), om = $('selHand').querySelector('[value=mixed]');
+    ob.hidden = ob.disabled = single; om.hidden = om.disabled = !single;
+    $('btnReview').classList.toggle('hide', !single);
+    $('btnPeek').classList.toggle('hide', !single);
+    $('btnPeek').style.display = SET.peekBtn && single ? 'inline-flex' : 'none';
+    $('fb').textContent = '';
+    if (!single && state.hand === 'mixed') { state.hand = 'right'; $('selHand').value = 'right'; }
+    if (single) {
+      state.pieceId = null; state.piece = null; state.svg = null; state.steps = [];
+      $('pieceName').textContent = 'Single notes'; $('credit').textContent = '';
+      if (state.hand === 'both') { state.hand = 'right'; $('selHand').value = 'right'; }
+      newSet();
+    }
+    buildMenu();
+  }
+  Input.onNote((midi, source, exact) => (state.view === 'single' ? singleNote(midi) : pieceNote(midi, source, exact)));
+
+  /* ---------- Piece menu: composers, pieces appear on hover ---------- */
+  function buildMenu() {
+    const m = $('pieceMenu');
+    const composers = [...new Set(CATALOG.map(c => c.composer))];
+    m.innerHTML = `<div class="item${state.view === 'single' ? ' sel' : ''}" data-id="">Single notes</div><hr>` +
+      composers.map(c => `<div class="grp"><div class="item" data-c="${c}"><span>${c}</span><span>›</span></div><div class="menu sub hide">` +
+        CATALOG.filter(p => p.composer === c).map(p => `<div class="item${p.id === state.pieceId ? ' sel' : ''}" data-id="${p.id}">${p.title}</div>`).join('') +
+        '</div></div>').join('');
+    m.querySelectorAll('.grp').forEach(gp => {
+      const head = gp.firstElementChild, sub = gp.lastElementChild;
+      const open = () => { m.querySelectorAll('.sub').forEach(x => x !== sub && x.classList.add('hide')); m.querySelectorAll('.item.open').forEach(x => x !== head && x.classList.remove('open')); sub.classList.remove('hide'); head.classList.add('open'); };
+      gp.addEventListener('pointerenter', () => { clearTimeout(gp._t); gp._t = setTimeout(open, 250); });
+      gp.addEventListener('pointerleave', () => { clearTimeout(gp._t); gp._t = setTimeout(() => { sub.classList.add('hide'); head.classList.remove('open'); }, 250); });
+      head.addEventListener('click', open);
+    });
+    m.querySelectorAll('[data-id]').forEach(it => it.addEventListener('click', e => { e.stopPropagation(); selectPiece(it.dataset.id); }));
+  }
+  function closeMenu() { $('pieceMenu').classList.add('hide'); }
+  $('setBtn').addEventListener('click', e => { e.stopPropagation(); $('setMenu').classList.toggle('hide'); closeMenu(); $('setBtn').blur(); });
+  document.addEventListener('pointerdown', e => { if (!$('setWrap').contains(e.target)) $('setMenu').classList.add('hide'); });
+  $('pieceBtn').addEventListener('click', e => { e.stopPropagation(); $('pieceMenu').classList.toggle('hide'); $('pieceBtn').blur(); });
+  document.addEventListener('pointerdown', e => { if (!$('pieceWrap').contains(e.target)) closeMenu(); });
+
+  /* ---------- Start ---------- */
+  function start() {
+    if (state.started) return;
+    state.started = true;
+    AudioEngine.unlock();
+    $('start').style.display = 'none';
+    paintKeys();
+    if (state.view === 'single') playSequence(state.notes);
+  }
+
+  /* ---------- Wiring ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!state.started) { e.preventDefault(); start(); return; }
+    if (e.key === 'Escape') { $('setMenu').classList.add('hide'); return closeMenu(); }
+    const off = C.KEY_OFFSETS[e.code];
+    if (off !== undefined) {
+      e.preventDefault();
+      if (e.repeat) return;
+      pressKey(off, 'keyboard');
+      return;
+    }
+    if (state.view === 'single' && e.code === 'Space') { e.preventDefault(); peek(); return; }
+    if (state.view !== 'piece' || e.repeat) return;
+    if (e.code === 'ArrowLeft') { e.preventDefault(); moveView(-1); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); moveView(1); }
+    else if (e.code === 'KeyR') { e.preventDefault(); resetView(); }
+    else if (e.code === 'Space') { e.preventDefault(); replayStep(); }
+  });
+  $('start').addEventListener('pointerdown', e => { e.preventDefault(); start(); });
+  $('staff').addEventListener('click', e => {
+    const g = e.target.closest && e.target.closest('.note-group');
+    const n = g ? state.notes[+g.dataset.index] : state.notes[state.idx];
+    if (n) AudioEngine.play(n.midi);
+  });
+  $('sheet').addEventListener('click', replayStep);
+  const blurAfter = (id, fn) => $(id).addEventListener('change', e => { fn(e.target.value); e.target.blur(); });
+  blurAfter('selShow', v => { state.showMode = v; state.showNotes = v !== 'off'; store.set('show2', v); state.view === 'single' ? renderSingle() : renderPiece(); });
+  blurAfter('selCount', v => { state.count = +v; newSet(); });
+  blurAfter('selHand', v => { state.hand = v; store.set('hand', v); if (state.view === 'single') { state.notes = []; newSet(); } else renderPiece(); });
+  blurAfter('selMode', v => { state.mode = v; store.set('mode', v); if (state.piece) renderPiece(); });
+  $('btnPeek').addEventListener('click', e => { e.currentTarget.blur(); peek(); });
+  $('btnReview').addEventListener('click', e => { e.currentTarget.blur(); state.review = !state.review; updateReview(); newSet(); });
+  $('btnReset').addEventListener('click', e => { e.currentTarget.blur(); resetView(); });
+  $('btnZoomIn').addEventListener('click', e => { e.currentTarget.blur(); setZoom(-1); });
+  $('btnZoomOut').addEventListener('click', e => { e.currentTarget.blur(); setZoom(1); });
+  $('btnPrev').addEventListener('click', e => { e.currentTarget.blur(); moveView(-1); });
+  $('btnNext').addEventListener('click', e => { e.currentTarget.blur(); moveView(1); });
+
+  if (['auto', 'on', 'off'].indexOf(state.showMode) < 0) state.showMode = 'auto';
+  state.showNotes = state.showMode !== 'off';
+  $('selShow').value = state.showMode;
+  updateReview();
+  $('selMode').value = state.mode;
+  if (state.hand === 'both') state.hand = 'right';
+  $('selHand').value = state.hand;
+  if (ZOOMS.indexOf(state.zoom) < 0) state.zoom = 2;
+  updateZoomUI();
+  buildKeyboard();
+  buildSettings();
+  setView('single');
+  applySettings();
+  AudioEngine.init().then(() => { $('audioMode').textContent = AudioEngine.mode === 'samples' ? '' : '(Using synth fallback.)'; });
+  window.SR = { state, Input, AudioEngine, renderStaff, newSet, selectPiece, renderPiece, resetView, setZoom, moveView };
+})();
+</script>
+</body>
+</html>
