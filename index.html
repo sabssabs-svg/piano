@@ -914,9 +914,10 @@
     m.querySelectorAll('.grp').forEach(gp => {
       const head = gp.firstElementChild, sub = gp.lastElementChild;
       const open = () => { m.querySelectorAll('.sub').forEach(x => x !== sub && x.classList.add('hide')); m.querySelectorAll('.item.open').forEach(x => x !== head && x.classList.remove('open')); sub.classList.remove('hide'); head.classList.add('open'); };
-      gp.addEventListener('pointerenter', () => { clearTimeout(gp._t); gp._t = setTimeout(open, 250); });
-      gp.addEventListener('pointerleave', () => { clearTimeout(gp._t); gp._t = setTimeout(() => { sub.classList.add('hide'); head.classList.remove('open'); }, 250); });
-      head.addEventListener('click', open);
+      // Hover only for a mouse: on touch screens lifting the finger counts as "leaving", which closed the list.
+      gp.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(gp._t); gp._t = setTimeout(open, 250); });
+      gp.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(gp._t); gp._t = setTimeout(() => { sub.classList.add('hide'); head.classList.remove('open'); }, 250); });
+      head.addEventListener('click', e => { e.stopPropagation(); clearTimeout(gp._t); open(); });
     });
     m.querySelectorAll('[data-id]').forEach(it => it.addEventListener('click', e => { e.stopPropagation(); selectPiece(it.dataset.id); }));
   }
