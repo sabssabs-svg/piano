@@ -102,6 +102,8 @@
   #setMenu .profnew input { font: inherit; padding: 2px 6px; border: 1px solid #000; border-radius: 0; min-width: 0; flex: 1; background: inherit; color: inherit; }
   #setMenu .err { color: #c00; padding-top: 0; }
   #setMenu .err:empty { display: none; }
+  #setMenu .profacts { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 12px 4px; }
+  #setMenu .profacts button { font-size: 13px; }
   #setMenu label.link { border-top: 1px solid #ccc; margin-top: 4px; }
   #progPop { position: fixed; inset: 0; z-index: 40; background: rgba(255,255,255,0.7); display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; }
   #progPop.hide { display: none; }
@@ -176,6 +178,8 @@
     .menu .item { white-space: normal; }
     .sub { position: static; border: 0; margin: 0 0 0 14px; }
     #setMenu { position: fixed; left: 8px; right: 8px; top: 56px; min-width: 0; max-height: calc(100vh - 70px); }
+    #setMenu label { white-space: normal; }
+    #setMenu input[type=checkbox] { flex: none; }
   }
 </style>
 </head>
@@ -271,19 +275,20 @@
   const PROFILES = BASE_PROFILES.concat(customProfiles.filter(p => !BASE_PROFILES.includes(p)));
   const PROFILE = (() => { try { const p = localStorage.getItem('sr.profile'); return PROFILES.includes(p) ? p : 'Albert'; } catch (e) { return 'Albert'; } })();
   // A new profile name: 1-20 letters, digits, spaces, - or _, not already used (case ignored).
-  function checkProfileName(n) {
+  function checkProfileName(n, keep) {
     n = String(n || '').trim().replace(/\s+/g, ' ');
     if (!n) return [null, 'Type a name first.'];
     if (n.length > 20) return [null, 'Use 20 characters or fewer.'];
     if (!/^[\p{L}\p{N} _-]+$/u.test(n)) return [null, 'Use letters, numbers, spaces, - or _ only.'];
-    if (PROFILES.some(p => p.toLowerCase() === n.toLowerCase())) return [null, 'That profile already exists.'];
+    if (PROFILES.some(p => p !== keep && p.toLowerCase() === n.toLowerCase())) return [null, 'That profile already exists.'];
     return [n, ''];
   }
   function switchProfile(p) { try { localStorage.setItem('sr.profile', p); } catch (e) {} location.reload(); }
   const PFX = PROFILE === 'Albert' ? 'sr.' : 'sr.' + PROFILE + '.';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(PFX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {} }
+    set(k, v) { if (store.frozen) return; try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {} },
+    frozen: false
   };
   const CATALOG = [
     { id: 'bach-minuet-g-anh114', composer: 'Bach', title: 'Minuet in G, BWV Anh. 114' },
@@ -347,24 +352,48 @@
     const custom = !BASE_PROFILES.includes(PROFILE);
     $('setMenu').innerHTML = `<div class="head">Profile</div><div class="profrow">${PROFILES.map(p => `<button data-prof="${esc(p)}" aria-pressed="${p === PROFILE}">${esc(p)}</button>`).join('')}<button id="profAdd" title="Create a new profile">+ New</button></div>` +
       `<div class="profnew hide" id="profNew"><input id="profName" maxlength="20" placeholder="Name" autocomplete="off"><button id="profOk">Add</button></div><div class="note err" id="profErr"></div>` +
-      (custom ? `<label id="profDel">Remove profile “${esc(PROFILE)}”</label>` : '') +
+      `<div class="profacts">${custom ? '<button id="profRen">Rename</button>' : ''}<button id="profReset">Reset progress</button>${custom ? '<button id="profDel">Delete</button>' : ''}</div>` +
       SETTINGS.map(([k, label]) => k === '#' ? `<div class="head">${label}</div>` : `<label><input type="checkbox" data-k="${k}"${SET[k] ? ' checked' : ''}>${label}</label>`).join('') +
       '<label id="progLink" class="link">Progress</label>' +
       '<div class="note">Drag a dashed corner to resize the score or keys. Double-click it to reset.</div>';
     $('setMenu').querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click', () => { if (b.dataset.prof !== PROFILE) switchProfile(b.dataset.prof); }));
-    $('profAdd').addEventListener('click', () => { $('profNew').classList.toggle('hide'); $('profName').focus(); });
-    const addProfile = () => {
-      const [n, err] = checkProfileName($('profName').value);
+    let nameMode = 'new';
+    const openName = (mode, value) => {
+      nameMode = mode; $('profOk').textContent = mode === 'new' ? 'Add' : 'Save';
+      $('profNew').classList.remove('hide'); $('profName').value = value || ''; $('profErr').textContent = ''; $('profName').focus();
+    };
+    $('profAdd').addEventListener('click', () => (nameMode === 'new' && !$('profNew').classList.contains('hide')) ? $('profNew').classList.add('hide') : openName('new'));
+    if (custom) $('profRen').addEventListener('click', () => openName('rename', PROFILE));
+    const submitName = () => {
+      const [n, err] = checkProfileName($('profName').value, nameMode === 'rename' ? PROFILE : null);
       $('profErr').textContent = err;
       if (!n) return;
-      try { localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.concat([n]))); } catch (e) {}
+      store.frozen = true;
+      try {
+        if (nameMode === 'new') localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.concat([n])));
+        else if (n !== PROFILE) {
+          // Move this profile's saved data to the new name
+          const np = 'sr.' + n + '.';
+          Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => { localStorage.setItem(np + k.slice(PFX.length), localStorage.getItem(k)); localStorage.removeItem(k); });
+          localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.map(p => p === PROFILE ? n : p)));
+        }
+      } catch (e) {}
       switchProfile(n);
     };
-    $('profOk').addEventListener('click', addProfile);
-    $('profName').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') addProfile(); });
-    if (custom) $('profDel').addEventListener('click', e => {
-      const el = e.currentTarget;
-      if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = `Tap again to remove “${PROFILE}” and all its progress`; return; }
+    $('profOk').addEventListener('click', submitName);
+    $('profName').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') submitName(); });
+    // Two taps to confirm anything that deletes progress
+    const confirmTwice = (el, msg, fn) => el.addEventListener('click', () => {
+      if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Tap again'; $('profErr').textContent = msg; return; }
+      fn();
+    });
+    confirmTwice($('profReset'), `This clears ${esc(PROFILE)}'s progress (settings stay).`, async () => {
+      store.frozen = true;
+      try { ['stats', 'mistakes', 'log'].forEach(k => localStorage.removeItem(PFX + k)); } catch (e) {}
+      location.reload();
+    });
+    if (custom) confirmTwice($('profDel'), `This deletes ${esc(PROFILE)} and all its progress and settings.`, () => {
+      store.frozen = true;
       try {
         Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k));
         localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.filter(p => p !== PROFILE)));

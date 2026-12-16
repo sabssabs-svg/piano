@@ -6,7 +6,7 @@ A plain, black-and-white page for practising reading sheet music on the piano.
 - **Pieces:** 21 public-domain classical pieces (Bach, Beethoven, Burgmüller, Chopin, Handel, Haydn, Mozart, Satie, Scarlatti, Tchaikovsky) on a grand staff. The next note to play is highlighted. Practise left hand, right hand or both, one passage on repeat or the whole piece.
 - **Input:** a one-octave computer keyboard (A W S E D F T G Y H U J K = C to C) or the on-screen keys. MIDI keyboard support is planned.
 - Works on phones and tablets. The settings menu (⚙) switches individual features on and off, and has dark and high-contrast modes.
-- Profiles: **Albert** and **Test** are always there, and ⚙ → **+ New** adds more. Each profile has its own progress and settings. A profile you added can be removed again.
+- Profiles (⚙): **Albert** and **Test** are always there; **+ New** adds more. Each profile has its own progress and settings. Any profile can have its progress reset (settings stay). Profiles you added can also be renamed or deleted.
 - **Progress** (tap the Correct counter, or ⚙ → Progress) is a record, not a plan. It shows minutes practised today and this week, days in a row, a 14-day chart, which single notes you've learned, and bars played in each piece.
 
 ## Run it
