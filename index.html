@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Sight Reading</title>
-<meta name="claude:search" content="A plain black-and-white sight-reading practice tool for piano. Practise single random notes on a treble or bass staff, or real public-domain classical pieces by Bach, Beethoven, Burgmüller, Mozart, Chopin, Satie and others on a grand staff where the next note is highlighted. Play on a one-octave computer keyboard layout; options for hand, note names, bars shown, practice loop or full song, a resizable score and keyboard, and a settings menu of tick boxes.">
+<meta name="claude:search" content="A plain black-and-white sight-reading practice tool for piano. Practise single random notes on a treble or bass staff, or real public-domain classical pieces by Bach, Beethoven, Burgmüller, Mozart, Chopin, Satie and others on a grand staff where the next note is highlighted. Play on a one-octave computer keyboard layout; options for hand, note names, bars shown, practice loop or full song, a resizable score and keyboard, a settings menu of tick boxes, profiles, and a simple progress page of practice time, notes learned and pieces played.">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; color: #000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -21,7 +21,7 @@
   button:hover, select:hover { background: #f2f2f2; }
   button:disabled { color: #aaa; border-color: #aaa; cursor: default; background: #fff; }
   button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-  #counter { margin-left: auto; }
+  #counter { margin-left: auto; cursor: pointer; }
   .hide { display: none !important; }
   .hidden { visibility: hidden; }
 
@@ -96,6 +96,38 @@
   #setMenu { max-height: 80vh; overflow-y: auto; }
   #profTag { margin-left: auto; font-size: 13px; color: #888; }
   #profTag + #counter { margin-left: 0; }
+  #setMenu .profrow { flex-wrap: wrap; }
+  #setMenu .profnew { display: flex; gap: 6px; padding: 2px 12px 4px; }
+  #setMenu .profnew.hide { display: none; }
+  #setMenu .profnew input { font: inherit; padding: 2px 6px; border: 1px solid #000; border-radius: 0; min-width: 0; flex: 1; background: inherit; color: inherit; }
+  #setMenu .err { color: #c00; padding-top: 0; }
+  #setMenu .err:empty { display: none; }
+  #setMenu label.link { border-top: 1px solid #ccc; margin-top: 4px; }
+  #progPop { position: fixed; inset: 0; z-index: 40; background: rgba(255,255,255,0.7); display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; }
+  #progPop.hide { display: none; }
+  .pcard { position: relative; background: #fff; border: 1px solid #000; padding: 14px 16px; width: 100%; max-width: 560px; font-size: 14px; }
+  .pcard h2 { font-size: 18px; margin: 0 0 10px; font-weight: 600; }
+  .pcard .sub { color: #666; font-size: 12px; font-weight: 400; }
+  #progClose { position: absolute; top: 8px; right: 8px; }
+  .prow { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .prow b { font-size: 20px; font-weight: 600; display: block; }
+  .phead { font-weight: 600; margin: 14px 0 6px; }
+  .pchart { display: flex; align-items: flex-end; gap: 4px; height: 70px; }
+  .pcol { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 10px; color: #888; }
+  .pbar { width: 100%; background: #000; min-height: 1px; }
+  .nrow { display: flex; gap: 3px; align-items: center; margin-bottom: 3px; }
+  .nlab { width: 48px; font-size: 12px; color: #666; }
+  .ncell { width: 26px; height: 26px; border: 1px solid #000; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .ncell.g { background: #bbb; }
+  .ncell.k { background: #000; color: #fff; }
+  .ptab { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .ptab td { border-top: 1px solid #ddd; padding: 4px 6px 4px 0; vertical-align: top; }
+  .ptab td + td { white-space: nowrap; color: #555; }
+  body.dark #progPop { background: rgba(0,0,0,0.6); }
+  body.dark .pcard, body.dark .ncell { background: #121212; color: #ececec; border-color: #9a9a9a; }
+  body.dark .pbar, body.dark .ncell.k { background: #ececec; color: #121212; }
+  body.dark .ncell.g { background: #555; }
+  body.dark .ptab td { border-color: #333; } body.dark .ptab td + td, body.dark .pcard .sub { color: #9a9a9a; }
   /* Dark (night) mode: same layout, light on dark; the score and staff are inverted so notation stays crisp */
   body.dark, body.dark #app, body.dark .menu, body.dark select, body.dark button, body.dark #letterbox, body.dark #start span { background: #121212; color: #ececec; border-color: #9a9a9a; }
   body.dark #app, body.dark .bar, body.dark #footer { border-color: #9a9a9a; }
@@ -143,6 +175,7 @@
     .menu { max-width: 92vw; }
     .menu .item { white-space: normal; }
     .sub { position: static; border: 0; margin: 0 0 0 14px; }
+    #setMenu { position: fixed; left: 8px; right: 8px; top: 56px; min-width: 0; max-height: calc(100vh - 70px); }
   }
 </style>
 </head>
@@ -185,6 +218,7 @@
   </div>
   <div id="footer">Piano: <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (trimmed, mono). Clef glyphs: Noto Music (OFL 1.1). Notation: VexFlow (MIT). <span id="credit"></span> <span id="audioMode"></span></div>
 </div>
+<div id="progPop" class="hide" role="dialog" aria-label="Progress"><div class="pcard"><button id="progClose" title="Close">✕</button><div id="progBody"></div></div></div>
 <div id="start"><span>Tap, click or press any key to start</span></div>
 
 <!-- ===== Core model (pure, no DOM; unit-tested) ===== -->
@@ -230,9 +264,22 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
   const params = new URLSearchParams(location.search);
   const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Profiles, as in the Russian app: "Albert" keeps the original keys (so earlier progress carries over), "Test" gets its own.
-  const PROFILES = ['Albert', 'Test'];
+  const BASE_PROFILES = ['Albert', 'Test'];
+  const customProfiles = (() => { try { const a = JSON.parse(localStorage.getItem('sr.profiles') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } })();
+  const PROFILES = BASE_PROFILES.concat(customProfiles.filter(p => !BASE_PROFILES.includes(p)));
   const PROFILE = (() => { try { const p = localStorage.getItem('sr.profile'); return PROFILES.includes(p) ? p : 'Albert'; } catch (e) { return 'Albert'; } })();
+  // A new profile name: 1-20 letters, digits, spaces, - or _, not already used (case ignored).
+  function checkProfileName(n) {
+    n = String(n || '').trim().replace(/\s+/g, ' ');
+    if (!n) return [null, 'Type a name first.'];
+    if (n.length > 20) return [null, 'Use 20 characters or fewer.'];
+    if (!/^[\p{L}\p{N} _-]+$/u.test(n)) return [null, 'Use letters, numbers, spaces, - or _ only.'];
+    if (PROFILES.some(p => p.toLowerCase() === n.toLowerCase())) return [null, 'That profile already exists.'];
+    return [n, ''];
+  }
+  function switchProfile(p) { try { localStorage.setItem('sr.profile', p); } catch (e) {} location.reload(); }
   const PFX = PROFILE === 'Albert' ? 'sr.' : 'sr.' + PROFILE + '.';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(PFX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -297,15 +344,94 @@
     paintKeys();
   }
   function buildSettings() {
-    $('setMenu').innerHTML = `<div class="head">Profile</div><div class="profrow">${PROFILES.map(p => `<button data-prof="${p}" aria-pressed="${p === PROFILE}">${p}</button>`).join('')}</div>` +
+    const custom = !BASE_PROFILES.includes(PROFILE);
+    $('setMenu').innerHTML = `<div class="head">Profile</div><div class="profrow">${PROFILES.map(p => `<button data-prof="${esc(p)}" aria-pressed="${p === PROFILE}">${esc(p)}</button>`).join('')}<button id="profAdd" title="Create a new profile">+ New</button></div>` +
+      `<div class="profnew hide" id="profNew"><input id="profName" maxlength="20" placeholder="Name" autocomplete="off"><button id="profOk">Add</button></div><div class="note err" id="profErr"></div>` +
+      (custom ? `<label id="profDel">Remove profile “${esc(PROFILE)}”</label>` : '') +
       SETTINGS.map(([k, label]) => k === '#' ? `<div class="head">${label}</div>` : `<label><input type="checkbox" data-k="${k}"${SET[k] ? ' checked' : ''}>${label}</label>`).join('') +
+      '<label id="progLink" class="link">Progress</label>' +
       '<div class="note">Drag a dashed corner to resize the score or keys. Double-click it to reset.</div>';
-    $('setMenu').querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click', () => {
-      if (b.dataset.prof === PROFILE) return;
-      try { localStorage.setItem('sr.profile', b.dataset.prof); } catch (e) {}
-      location.reload();
-    }));
-    $('setMenu').querySelectorAll('input').forEach(i => i.addEventListener('change', () => { SET[i.dataset.k] = i.checked; store.set('settings', SET); applySettings(); }));
+    $('setMenu').querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click', () => { if (b.dataset.prof !== PROFILE) switchProfile(b.dataset.prof); }));
+    $('profAdd').addEventListener('click', () => { $('profNew').classList.toggle('hide'); $('profName').focus(); });
+    const addProfile = () => {
+      const [n, err] = checkProfileName($('profName').value);
+      $('profErr').textContent = err;
+      if (!n) return;
+      try { localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.concat([n]))); } catch (e) {}
+      switchProfile(n);
+    };
+    $('profOk').addEventListener('click', addProfile);
+    $('profName').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') addProfile(); });
+    if (custom) $('profDel').addEventListener('click', e => {
+      const el = e.currentTarget;
+      if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = `Tap again to remove “${PROFILE}” and all its progress`; return; }
+      try {
+        Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k));
+        localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.filter(p => p !== PROFILE)));
+      } catch (err) {}
+      switchProfile('Albert');
+    });
+    $('progLink').addEventListener('click', () => { $('setMenu').classList.add('hide'); showProgress(); });
+    $('setMenu').querySelectorAll('input[data-k]').forEach(i => i.addEventListener('change', () => { SET[i.dataset.k] = i.checked; store.set('settings', SET); applySettings(); }));
+  }
+
+  /* ---------- Practice log (a record, not a plan): time, notes, days, pieces ---------- */
+  const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const LOG = Object.assign({ days: {}, pieces: {} }, store.get('log', {}));
+  const Log = {
+    last: 0, t: null,
+    note(r) {
+      if (!r) return;
+      const now = Date.now(), d = LOG.days[dayNum()] || (LOG.days[dayNum()] = { sec: 0, ok: 0, miss: 0 });
+      const gap = now - this.last;
+      if (this.last && gap < 30000) d.sec += gap / 1000;   // count time between notes, but not long pauses
+      this.last = now;
+      if (r === 'ok') d.ok++; else d.miss++;
+      this.save();
+    },
+    bars(id, nums) {
+      const p = LOG.pieces[id] || (LOG.pieces[id] = { bars: [], last: 0 });
+      p.bars = [...new Set(p.bars.concat(nums))].sort((a, b) => a - b);
+      p.last = dayNum();
+      this.save();
+    },
+    save() { clearTimeout(this.t); this.t = setTimeout(() => store.set('log', LOG), 1500); }
+  };
+  addEventListener('pagehide', () => store.set('log', LOG));
+  function streak() {
+    let n = 0, d = dayNum();
+    if (!LOG.days[d]) d--;                    // today not started yet: count up to yesterday
+    while (LOG.days[d] && (LOG.days[d].ok + LOG.days[d].miss) > 0) { n++; d--; }
+    return n;
+  }
+  const mins = s => Math.round((s || 0) / 60);
+  function showProgress() {
+    const today = dayNum(), td = LOG.days[today] || { sec: 0, ok: 0, miss: 0 };
+    let wk = 0; for (let i = 0; i < 7; i++) wk += (LOG.days[today - i] || {}).sec || 0;
+    const all = Object.values(LOG.days).reduce((a, d) => ({ sec: a.sec + d.sec, ok: a.ok + d.ok }), { sec: 0, ok: 0 });
+    const acc = td.ok + td.miss ? Math.round(100 * td.ok / (td.ok + td.miss)) + '% right' : '';
+    const days = [...Array(14)].map((_, i) => today - 13 + i), maxS = Math.max(60, ...days.map(d => (LOG.days[d] || {}).sec || 0));
+    const DOW = 'SMTWTFS';
+    const bars = days.map(d => { const s = (LOG.days[d] || {}).sec || 0, dt = new Date(d * 864e5);
+      return `<div class="pcol" title="${dt.getUTCDate()}/${dt.getUTCMonth() + 1}: ${mins(s)} min"><div class="pbar" style="height:${Math.round(100 * s / maxS)}%"></div><span>${DOW[dt.getUTCDay()]}</span></div>`; }).join('');
+    const cells = clef => C.naturalPool(clef === 'bass' ? 'left' : 'right').map(m => {
+      const s = stats[nk(clef, m)], cls = !s ? '' : s.streak >= FADE_AFTER ? 'k' : s.ok ? 'g' : '';
+      return `<span class="ncell ${cls}" title="${C.makeNote(m).name}: ${s ? s.ok + ' right, ' + s.miss + ' missed' : 'not yet seen'}">${C.makeNote(m).letter}</span>`; }).join('');
+    const learned = ['treble', 'bass'].reduce((n, c) => n + C.naturalPool(c === 'bass' ? 'left' : 'right').filter(m => (stats[nk(c, m)] || {}).streak >= FADE_AFTER).length, 0);
+    const pieces = Object.entries(LOG.pieces).sort((a, b) => b[1].last - a[1].last).map(([id, p]) => {
+      const c = CATALOG.find(x => x.id === id); if (!c) return '';
+      const total = cache[id] ? cache[id].measures.length : null;
+      return `<tr><td>${esc(c.composer)} – ${esc(c.title)}</td><td>${p.bars.length}${total ? ' / ' + total : ''} bars</td><td>${today - p.last === 0 ? 'today' : today - p.last === 1 ? 'yesterday' : (today - p.last) + ' days ago'}</td></tr>`; }).join('');
+    $('progBody').innerHTML =
+      `<h2>Progress <span class="sub">${esc(PROFILE)}</span></h2>` +
+      `<div class="prow"><div><b>${mins(td.sec)}</b> min today</div><div><b>${td.ok}</b> notes right today${acc ? ' · ' + acc : ''}</div><div><b>${mins(wk)}</b> min this week</div><div><b>${streak()}</b> day${streak() === 1 ? '' : 's'} in a row</div></div>` +
+      `<div class="phead">Last 14 days</div><div class="pchart">${bars}</div>` +
+      `<div class="phead">Single notes: ${learned} of 16 learned <span class="sub">(right first time ${FADE_AFTER}× in a row)</span></div>` +
+      `<div class="nrow"><span class="nlab">Treble</span>${cells('treble')}</div><div class="nrow"><span class="nlab">Bass</span>${cells('bass')}</div>` +
+      `<div class="sub">White = not yet · grey = started · black = learned${mistakes.length ? ` · ${mistakes.length} in Review mistakes` : ''}</div>` +
+      `<div class="phead">Pieces</div>` + (pieces ? `<table class="ptab">${pieces}</table>` : '<div class="sub">No pieces played yet. Bars count once you finish them.</div>') +
+      `<div class="sub">All time: ${mins(all.sec)} min, ${all.ok} notes right.</div>`;
+    $('progPop').classList.remove('hide');
   }
 
   /* ---------- Audio engine (low latency) ---------- */
@@ -398,6 +524,7 @@
     const svg = $('staff');
     const fx = svg.querySelector('.fx') || el('g', { class: 'fx' });
     svg.textContent = '';
+    const bgL = el('g', { class: 'bgl' }, svg);   // highlight layer, drawn under the staff lines
     for (let i = 0; i < 5; i++) el('line', { x1: G.x0, x2: G.x1, y1: posY(i * 2), y2: posY(i * 2), stroke: '#000', 'stroke-width': 1 }, svg);
     el('line', { x1: G.x0, x2: G.x0, y1: posY(8), y2: posY(0), stroke: '#000', 'stroke-width': 1 }, svg);
     el('line', { x1: G.x1, x2: G.x1, y1: posY(8), y2: posY(0), stroke: '#000', 'stroke-width': 1 }, svg);
@@ -415,7 +542,7 @@
     notes.forEach((note, i) => {
       const x = G.notesX0 + span * (i + 0.5), p = C.staffPosition(note, clef), y = posY(p);
       const g = el('g', { class: 'note-group', 'data-index': i, 'data-midi': note.midi, 'data-pos': p, 'data-x': x }, svg);
-      if (n > 1 && i === opts.current) el('rect', { x: x - 26, y: posY(11.5), width: 52, height: posY(-3.5) - posY(11.5), rx: 4, class: 'target-bg' }, g);
+      if (n > 1 && i === opts.current) el('rect', { x: x - 26, y: posY(11.5), width: 52, height: posY(-3.5) - posY(11.5), rx: 4, class: 'target-bg' }, bgL);
       C.ledgerPositions(p).forEach(q => el('line', { x1: x - 17, x2: x + 17, y1: posY(q), y2: posY(q), stroke: '#000', 'stroke-width': 1, class: 'ledger' }, g));
       let cls = 'note';
       if (i < opts.current) cls += ' done';
@@ -646,7 +773,9 @@
     } else {
       state.tries++;
       const played = C.makeNote(midi).pitchClass;
-      feedback(state.tries >= 2 ? `You played ${played}. It's ${target.letter}.` : `You played ${played}.`);
+      const keyFor = m => ({ 0: 'A', 12: 'K' })[m - keyBase()];
+      if (played === target.pitchClass) feedback(`Right letter, wrong octave: this is the ${target.midi > midi ? 'higher' : 'lower'} ${target.letter} (key ${keyFor(target.midi) || ''}).`);
+      else feedback(state.tries >= 2 ? `You played ${played}. It's ${target.letter}.` : `You played ${played}.`);
       renderSingle(true);
       clearTimeout(state.wrongT);
       state.wrongT = setTimeout(() => renderSingle(false), 250);
@@ -872,6 +1001,7 @@
 
   function viewDone() {
     paintSteps();
+    if (state.steps.length) Log.bars(state.pieceId, state.piece.measures.slice(state.viewStart, state.viewStart + state.zoom).map(m => m.n));
     state.busy = true; paintKeys();
     const ms = state.piece.measures;
     if (state.mode === 'bar') { later(resetView, 500); return; }
@@ -966,7 +1096,7 @@
     }
     buildMenu();
   }
-  Input.onNote((midi, source, exact) => (state.view === 'single' ? singleNote(midi) : pieceNote(midi, source, exact)));
+  Input.onNote((midi, source, exact) => { const r = state.view === 'single' ? singleNote(midi) : pieceNote(midi, source, exact); Log.note(r); return r; });
 
   /* ---------- Piece menu: composers, pieces appear on hover ---------- */
   function buildMenu() {
@@ -1006,7 +1136,7 @@
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!state.started) { e.preventDefault(); start(); return; }
-    if (e.key === 'Escape') { $('setMenu').classList.add('hide'); return closeMenu(); }
+    if (e.key === 'Escape') { $('setMenu').classList.add('hide'); $('progPop').classList.add('hide'); return closeMenu(); }
     const off = C.KEY_OFFSETS[e.code];
     if (off !== undefined) {
       e.preventDefault();
@@ -1033,6 +1163,9 @@
   blurAfter('selCount', v => { state.count = +v; store.set('count', state.count); newSet(); });
   blurAfter('selHand', v => { state.hand = v; store.set('hand', v); if (state.view === 'single') { state.notes = []; newSet(); } else renderPiece(); });
   blurAfter('selMode', v => { state.mode = v; store.set('mode', v); if (state.piece) renderPiece(); });
+  $('progClose').addEventListener('click', () => $('progPop').classList.add('hide'));
+  $('progPop').addEventListener('click', e => { if (e.target === $('progPop')) $('progPop').classList.add('hide'); });
+  $('counter').addEventListener('click', showProgress);
   $('btnPeek').addEventListener('click', e => { e.currentTarget.blur(); peek(); });
   $('btnReview').addEventListener('click', e => { e.currentTarget.blur(); state.review = !state.review; updateReview(); newSet(); });
   $('btnReset').addEventListener('click', e => { e.currentTarget.blur(); resetView(); });
