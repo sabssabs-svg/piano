@@ -162,6 +162,9 @@
   #start span { border: 1px solid #000; background: #fff; padding: 14px 20px; }
   #start { cursor: default; }
   #progBody textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 monospace; margin: 6px 0; border: 1px solid #999; background: inherit; color: inherit; padding: 6px; }
+  #backupNote { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 30; background: #fff; border: 2px solid #000; padding: 8px 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); font-size: 14px; }
+  #backupNote span { flex: 1 1 200px; }
+  body.dark #backupNote { background: #121212; color: #ececec; border-color: #9a9a9a; }
   #progBody .xrow { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
   #pick { border: 2px solid #000; background: #fff; padding: 18px 20px; max-width: 420px; width: calc(100% - 32px); display: flex; flex-direction: column; gap: 12px; }
   body.dark #pick { background: #121212; color: #ececec; border-color: #9a9a9a; }
@@ -291,11 +294,14 @@
   const params = new URLSearchParams(location.search);
   const $ = id => document.getElementById(id);
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // Profiles, as in the Russian app: "Albert" keeps the original keys (so earlier progress carries over), "Test" gets its own.
-  const BASE_PROFILES = ['Albert', 'Test'];
+  // Profiles, as in the Russian app. Nobody is built in: a profile is listed once it is created, or if this browser
+  // already holds progress for one of the original two ("Albert" kept the original un-prefixed keys, "Test" its own).
+  const lsKeys = () => { try { return Object.keys(localStorage); } catch (e) { return []; } };
+  const isAlbertKey = k => /^sr\.[A-Za-z0-9]+$/.test(k) && k !== 'sr.profiles' && k !== 'sr.profile';
+  const BASE_PROFILES = ['Albert', 'Test'].filter(p => lsKeys().some(k => p === 'Albert' ? isAlbertKey(k) : k.startsWith('sr.' + p + '.')));
   const customProfiles = (() => { try { const a = JSON.parse(localStorage.getItem('sr.profiles') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } })();
   const PROFILES = BASE_PROFILES.concat(customProfiles.filter(p => !BASE_PROFILES.includes(p)));
-  const PROFILE = (() => { try { const p = localStorage.getItem('sr.profile'); return PROFILES.includes(p) ? p : 'Albert'; } catch (e) { return 'Albert'; } })();
+  const PROFILE = (() => { let p = null; try { p = localStorage.getItem('sr.profile'); } catch (e) {} return PROFILES.includes(p) ? p : (PROFILES[0] || ''); })();   // '' = nobody yet
   // A new profile name: 1-20 letters, digits, spaces, - or _, not already used (case ignored).
   function checkProfileName(n, keep) {
     n = String(n || '').trim().replace(/\s+/g, ' ');
@@ -306,11 +312,12 @@
     return [n, ''];
   }
   function switchProfile(p) { try { localStorage.setItem('sr.profile', p); } catch (e) {} location.reload(); }
-  const PFX = PROFILE === 'Albert' ? 'sr.' : 'sr.' + PROFILE + '.';
+  const PFX = PROFILE === 'Albert' ? 'sr.' : 'sr.' + (PROFILE || '~none') + '.';
+  const ownKeys = () => lsKeys().filter(k => PFX === 'sr.' ? isAlbertKey(k) : k.startsWith(PFX));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(PFX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { if (store.frozen) return; try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {} },
-    frozen: false
+    frozen: !PROFILE                // nothing is saved until a profile exists
   };
   const CATALOG = [
     { id: 'bach-minuet-g-anh114', composer: 'Bach', title: 'Minuet in G, BWV Anh. 114' },
@@ -371,7 +378,7 @@
     paintKeys();
   }
   function buildSettings() {
-    const custom = !BASE_PROFILES.includes(PROFILE);
+    const custom = true;
     $('setMenu').innerHTML = `<div class="head">Profile</div><div class="profrow">${PROFILES.map(p => `<button data-prof="${esc(p)}" aria-pressed="${p === PROFILE}">${esc(p)}</button>`).join('')}<button id="profAdd" title="Create a new profile">+ New</button></div>` +
       `<div class="profnew hide" id="profNew"><input id="profName" maxlength="20" placeholder="Name" autocomplete="off"><button id="profOk">Add</button></div><div class="note err" id="profErr"></div>` +
       `<div class="profacts">${custom ? '<button id="profRen">Rename</button>' : ''}<button id="profReset">Reset progress</button>${custom ? '<button id="profDel">Delete</button>' : ''}</div>` +
@@ -396,8 +403,8 @@
         else if (n !== PROFILE) {
           // Move this profile's saved data to the new name
           const np = 'sr.' + n + '.';
-          Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => { localStorage.setItem(np + k.slice(PFX.length), localStorage.getItem(k)); localStorage.removeItem(k); });
-          localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.map(p => p === PROFILE ? n : p)));
+          ownKeys().forEach(k => { const to = n === 'Albert' ? 'sr.' + k.slice(PFX.length) : np + k.slice(PFX.length); localStorage.setItem(to, localStorage.getItem(k)); localStorage.removeItem(k); });
+          localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.filter(p => p !== PROFILE).concat([n])));
         }
       } catch (e) {}
       switchProfile(n);
@@ -417,10 +424,10 @@
     if (custom) confirmTwice($('profDel'), `This deletes ${esc(PROFILE)} and all its progress and settings.`, () => {
       store.frozen = true;
       try {
-        Object.keys(localStorage).filter(k => k.startsWith(PFX)).forEach(k => localStorage.removeItem(k));
+        ownKeys().forEach(k => localStorage.removeItem(k));
         localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.filter(p => p !== PROFILE)));
       } catch (err) {}
-      switchProfile('Albert');
+      switchProfile(PROFILES.find(p => p !== PROFILE) || '');
     });
     $('progLink').addEventListener('click', () => { $('setMenu').classList.add('hide'); showProgress(); });
     $('setMenu').querySelectorAll('input[data-k]').forEach(i => i.addEventListener('change', () => { SET[i.dataset.k] = i.checked; store.set('settings', SET); applySettings(); }));
@@ -530,7 +537,7 @@
       const code = await this.encode(), when = new Date(), msg = t => { $('xfMsg').textContent = t; };
       $('xfCode').value = code;
       $('xfCopy').onclick = async () => {
-        try { await navigator.clipboard.writeText(code); msg('Copied. On the other device: ⚙ → Progress → paste it.'); }
+        try { await navigator.clipboard.writeText(code); store.set('backupAt', Date.now()); msg('Copied. On the other device: ⚙ → Progress → paste it.'); }
         catch (e) { const t = $('xfCode'); t.focus(); t.select(); try { document.execCommand('copy'); msg('Copied.'); } catch (x) { msg('Select the code in the box and copy it by hand.'); } }
       };
       $('xfSave').onclick = () => {
@@ -543,7 +550,7 @@
           '-----BEGIN PROGRESS CODE-----', ...(code.match(/.{1,76}/g) || []), '-----END PROGRESS CODE-----', ''].join('\n');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
         a.download = `Sight reading progress ${PROFILE} ${when.toISOString().slice(0, 10)}.txt`; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 5000); msg('Saved to your downloads.');
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000); store.set('backupAt', Date.now()); msg('Saved to your downloads.');
       };
       const load = async text => {
         try { const j = await this.decode(text), n = this.merge(j); showProgress(); $('xfMsg').textContent = `Loaded ${j.profile}’s progress from ${new Date(j.at).toLocaleDateString()}: ${n} new notes added, the rest combined.`; }
@@ -1311,12 +1318,25 @@
 
   /* ---------- Start ---------- */
   function start() {
+    if (!PROFILE) return;                       // the start screen is asking for a profile first
     if (state.started) return;
     state.started = true;
     AudioEngine.unlock();
     $('start').style.display = 'none';
     paintKeys();
     if (state.view === 'single') playSequence(state.notes);
+    backupNudge();
+  }
+  // A weekly nudge to keep a copy: progress lives only in this browser
+  function backupNudge() {
+    const first = Object.keys(LOG.days).map(Number).sort((a, b) => a - b)[0];
+    const since = store.get('backupAt', first ? first * 864e5 : Date.now());
+    if (Object.keys(stats).length < 10 || Date.now() - since < 7 * 864e5) return;
+    const n = document.createElement('div'); n.id = 'backupNote';
+    n.innerHTML = '<span>Your progress is only saved in this browser. Keep a copy in case it’s cleared.</span><button id="bnNow">Back up now</button><button id="bnLater">Later</button>';
+    document.body.appendChild(n);
+    $('bnNow').onclick = () => { n.remove(); showProgress(); setTimeout(() => { const x = $('xfCopy'); x && x.scrollIntoView({ block: 'center' }); }, 50); };
+    $('bnLater').onclick = () => { store.set('backupAt', Date.now()); n.remove(); };
   }
 
   /* ---------- Wiring ---------- */
@@ -1345,6 +1365,21 @@
   (function buildPicker() {
     const pk = $('pick'); let justPicked = false;
     try { justPicked = sessionStorage.getItem('sr.picked') === '1'; sessionStorage.removeItem('sr.picked'); } catch (e) {}
+    if (!PROFILE) {
+      pk.innerHTML = `<div class="pkTitle">Create your profile</div>
+        <form id="pkNew"><input id="pkName" maxlength="20" placeholder="Your name" autocomplete="off"><button type="submit">Start</button></form><div id="pkMsg" class="pkMeta"></div>
+        <div class="pkMeta">Your progress is saved in this browser. To move it to another device later: ⚙ → Progress → Move progress.</div>`;
+      pk.addEventListener('pointerdown', e => e.stopPropagation());
+      $('pkNew').addEventListener('submit', e => {
+        e.preventDefault();
+        const [n, err] = checkProfileName($('pkName').value);
+        if (!n) { $('pkMsg').textContent = err; return; }
+        try { localStorage.setItem('sr.profiles', JSON.stringify(customProfiles.concat([n]))); sessionStorage.setItem('sr.picked', '1'); } catch (x) {}
+        switchProfile(n);
+      });
+      setTimeout(() => { try { $('pkName').focus(); } catch (e) {} }, 50);
+      return;
+    }
     if (justPicked) { pk.innerHTML = `<div class="pkTitle">Tap anywhere to start as <b>${esc(PROFILE)}</b></div>`; $('start').addEventListener('pointerdown', e => { e.preventDefault(); start(); }); return; }
     pk.innerHTML = `<div class="pkTitle">Who’s practising?</div><div class="pkList">${PROFILES.map(p => `<button data-p="${esc(p)}" class="${p === PROFILE ? 'cur' : ''}">${esc(p)}</button>`).join('')}</div>
       <form id="pkNew"><input id="pkName" maxlength="20" placeholder="New profile name" autocomplete="off"><button type="submit">+ Create</button></form><div id="pkMsg" class="pkMeta"></div>
