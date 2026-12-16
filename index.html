@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sight Reading</title>
-<meta name="claude:search" content="A plain black-and-white sight-reading practice tool for piano. Practise single random notes on a treble or bass staff, or real public-domain classical pieces by Bach, Beethoven, Mozart, Chopin, Satie and others on a grand staff where the next note is highlighted. Play on a one-octave computer keyboard layout; options for hand, note names, bars shown, practice loop or full song, a resizable score and keyboard, and a settings menu of tick boxes.">
+<meta name="claude:search" content="A plain black-and-white sight-reading practice tool for piano. Practise single random notes on a treble or bass staff, or real public-domain classical pieces by Bach, Beethoven, Burgmüller, Mozart, Chopin, Satie and others on a grand staff where the next note is highlighted. Play on a one-octave computer keyboard layout; options for hand, note names, bars shown, practice loop or full song, a resizable score and keyboard, and a settings menu of tick boxes.">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; color: #000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -206,10 +206,21 @@
     set(k, v) { try { localStorage.setItem('sr.' + k, JSON.stringify(v)); } catch (e) {} }
   };
   const CATALOG = [
+    { id: 'bach-minuet-g-anh114', composer: 'Bach', title: 'Minuet in G, BWV Anh. 114' },
+    { id: 'bach-minuet-g-minor-anh115', composer: 'Bach', title: 'Minuet in G minor, BWV Anh. 115' },
+    { id: 'bach-minuet-g-anh116', composer: 'Bach', title: 'Minuet in G, BWV Anh. 116' },
     { id: 'bach-prelude-c-bwv846', composer: 'Bach', title: 'Prelude in C, BWV 846' },
+    { id: 'bach-prelude-bwv999', composer: 'Bach', title: 'Prelude, BWV 999 (D minor)' },
     { id: 'bach-invention-1-bwv772', composer: 'Bach', title: 'Invention No. 1, BWV 772' },
+    { id: 'bach-invention-8-bwv779', composer: 'Bach', title: 'Invention No. 8, BWV 779' },
     { id: 'beethoven-fur-elise-woo59', composer: 'Beethoven', title: 'Für Elise, WoO 59' },
+    { id: 'beethoven-moonlight-op27-2-1', composer: 'Beethoven', title: 'Moonlight Sonata, Op. 27 No. 2, I' },
+    { id: 'burgmuller-candeur-op100-1', composer: 'Burgmüller', title: 'La Candeur, Op. 100 No. 1' },
+    { id: 'burgmuller-arabesque-op100-2', composer: 'Burgmüller', title: 'Arabesque, Op. 100 No. 2' },
+    { id: 'burgmuller-pastorale-op100-3', composer: 'Burgmüller', title: 'La Pastorale, Op. 100 No. 3' },
+    { id: 'burgmuller-innocence-op100-5', composer: 'Burgmüller', title: 'Innocence, Op. 100 No. 5' },
     { id: 'chopin-prelude-op28-4', composer: 'Chopin', title: 'Prelude in E minor, Op. 28 No. 4' },
+    { id: 'chopin-prelude-op28-20', composer: 'Chopin', title: 'Prelude in C minor, Op. 28 No. 20' },
     { id: 'handel-passacaglia-hwv432', composer: 'Handel', title: 'Passacaglia in G minor, HWV 432' },
     { id: 'haydn-sonata-hob16-27-1', composer: 'Haydn', title: 'Sonata in G, Hob. XVI:27, I' },
     { id: 'mozart-sonata-k545-1', composer: 'Mozart', title: 'Sonata in C, K. 545, I' },
@@ -316,7 +327,7 @@
 
   /* ---------- State ---------- */
   const state = {
-    view: 'single', hand: store.get('hand', 'right'), count: 1, showMode: store.get('show2', 'auto'), showNotes: true, setClef: 'treble', review: false, tries: 0, peek: false, score: 0, started: false, timers: [],
+    view: 'single', hand: store.get('hand', 'right'), count: store.get('count', 1), showMode: store.get('show2', 'auto'), showNotes: true, setClef: 'treble', review: false, tries: 0, peek: false, score: 0, started: false, timers: [],
     // single-notes
     notes: [], idx: 0, busy: false,
     // pieces
@@ -748,6 +759,10 @@
     });
     state.steps = steps; state.step = 0;
     paintSteps();
+    if (!steps.length) {
+      setLetters(['Rest'], false, true);
+      if (state.mode === 'song') viewDone();
+    }
   }
 
   function paintSteps(wrong) {
@@ -785,7 +800,9 @@
     const s = state.steps[state.step];
     if (!s || state.busy) { AudioEngine.play(midi); return null; }
     const pc = ((midi % 12) + 12) % 12;
-    const hit = s.req.filter(r => !r.done && (exact ? r.midi === midi : r.midi % 12 === pc));
+    const match = r => (exact ? r.midi === midi : r.midi % 12 === pc);
+    const hit = s.req.filter(r => !r.done && match(r));
+    if (!hit.length && s.req.some(r => r.done && match(r))) { AudioEngine.play(midi); return null; }
     if (!hit.length) {
       AudioEngine.play(midi);
       paintSteps(true);
@@ -811,7 +828,7 @@
     const ms = state.piece.measures;
     if (state.mode === 'bar') { later(resetView, 500); return; }
     if (state.viewStart + state.zoom < ms.length) { later(() => { state.busy = false; state.viewStart += state.zoom; renderPiece(); }, 400); return; }
-    setLetters(['Done']);
+    setLetters(['Done'], false, true);
     later(() => { state.busy = false; state.viewStart = 0; renderPiece(); }, 1500);
   }
   function resetView() {
@@ -965,7 +982,7 @@
   $('sheet').addEventListener('click', replayStep);
   const blurAfter = (id, fn) => $(id).addEventListener('change', e => { fn(e.target.value); e.target.blur(); });
   blurAfter('selShow', v => { state.showMode = v; state.showNotes = v !== 'off'; store.set('show2', v); state.view === 'single' ? renderSingle() : renderPiece(); });
-  blurAfter('selCount', v => { state.count = +v; newSet(); });
+  blurAfter('selCount', v => { state.count = +v; store.set('count', state.count); newSet(); });
   blurAfter('selHand', v => { state.hand = v; store.set('hand', v); if (state.view === 'single') { state.notes = []; newSet(); } else renderPiece(); });
   blurAfter('selMode', v => { state.mode = v; store.set('mode', v); if (state.piece) renderPiece(); });
   $('btnPeek').addEventListener('click', e => { e.currentTarget.blur(); peek(); });
@@ -981,6 +998,8 @@
   $('selShow').value = state.showMode;
   updateReview();
   $('selMode').value = state.mode;
+  if ([1, 2, 3, 4].indexOf(state.count) < 0) state.count = 1;
+  $('selCount').value = String(state.count);
   if (state.hand === 'both') state.hand = 'right';
   $('selHand').value = state.hand;
   if (ZOOMS.indexOf(state.zoom) < 0) state.zoom = 2;

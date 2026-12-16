@@ -3,7 +3,7 @@
 A plain, black-and-white page for practising reading sheet music on the piano.
 
 - **Single notes:** random notes on the treble or bass staff, or both mixed. Note names fade as you learn them. Notes you miss come back more often, and a Review button drills them.
-- **Pieces:** public-domain classical pieces on a grand staff. The next note to play is highlighted. Practise left hand, right hand or both, one passage on repeat or the whole piece.
+- **Pieces:** 21 public-domain classical pieces (Bach, Beethoven, Burgmüller, Chopin, Handel, Haydn, Mozart, Satie, Scarlatti, Tchaikovsky) on a grand staff. The next note to play is highlighted. Practise left hand, right hand or both, one passage on repeat or the whole piece.
 - **Input:** a one-octave computer keyboard (A W S E D F T G Y H U J K = C to C) or the on-screen keys. MIDI keyboard support is planned.
 - Works on phones and tablets. The settings menu (⚙) switches individual features on and off.
 
@@ -38,6 +38,6 @@ To host it on GitHub Pages: Settings → Pages → Deploy from branch → `main`
 - **Clef glyphs:** Noto Music, SIL Open Font License 1.1.
 - **Notation:** [VexFlow](https://github.com/0xfe/vexflow), MIT.
 - **Scores:**
-  - Mutopia Project editions, CC0 or CC BY-SA 4.0, as listed in `music/SOURCES.md`.
+  - Mutopia Project editions, CC0 or CC BY-SA (2.5 or 4.0), as listed in `music/SOURCES.md`.
   - Handel's Passacaglia comes from Pierre Gouin's MIDI on IMSLP, CC BY-SA 4.0.
   - The music itself is public domain. The files derived from CC BY-SA sources keep that licence.

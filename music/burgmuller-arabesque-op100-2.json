@@ -1,0 +1,4331 @@
+{
+ "id": "burgmuller-arabesque-op100-2",
+ "title": "Arabesque, Op. 100 No. 2",
+ "composer": "Friedrich Burgm\u00fcller",
+ "year": 1851,
+ "source": {
+  "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203",
+  "edition": "Mutopia Project LilyPond edition (id 203), ftp/BurgmullerJFF/O100/25EF-02/25EF-02.ly in github.com/MutopiaProject/MutopiaProject; syntax updated with convert-ly; repeats written out",
+  "license": "CC0-1.0 (music public domain)"
+ },
+ "key": "A minor",
+ "keySignatureSharps": 0,
+ "timeSignature": "2/4",
+ "tempoBpm": 120,
+ "parts": {
+  "right": [
+   {
+    "measure": 1,
+    "offset": 0.0,
+    "duration": 2.0,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 2,
+    "offset": 0.0,
+    "duration": 2.0,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 3,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 4,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 5,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 6,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D6",
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E6",
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 7,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 7,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 7,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 7,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 7,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 8,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 8,
+    "offset": 0.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 8,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74,
+      "tie": "start"
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74,
+      "tie": "stop"
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 10,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 10,
+    "offset": 0.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 10,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 12,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 13,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 14,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D6",
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E6",
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 15,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 15,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 15,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 0.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 16,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74,
+      "tie": "start"
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74,
+      "tie": "stop"
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 19,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 19,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 20,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 20,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 21,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 21,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 22,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 22,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 23,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 23,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 24,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 24,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 26,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#4",
+      "midi": 68
+     }
+    ]
+   },
+   {
+    "measure": 26,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 28,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 29,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 30,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D6",
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E6",
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 31,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 31,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 31,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 31,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 31,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76,
+      "tie": "start"
+     }
+    ]
+   },
+   {
+    "measure": 33,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76,
+      "tie": "stop"
+     }
+    ]
+   },
+   {
+    "measure": 33,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 33,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 33,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 33,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 34,
+    "offset": 0.0,
+    "duration": 2.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 35,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 35,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 36,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 36,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 37,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 37,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 38,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 38,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 39,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 39,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 40,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 40,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 41,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 41,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 41,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 41,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 42,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#4",
+      "midi": 68
+     }
+    ]
+   },
+   {
+    "measure": 42,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 43,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 44,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 44,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 44,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 44,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 44,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 44,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 45,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 45,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 45,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 45,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 45,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 45,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 46,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 46,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 46,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 46,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D6",
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "measure": 46,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E6",
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "measure": 46,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 47,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 47,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 47,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 47,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 47,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 48,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 48,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76,
+      "tie": "start"
+     }
+    ]
+   },
+   {
+    "measure": 49,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76,
+      "tie": "stop"
+     }
+    ]
+   },
+   {
+    "measure": 49,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 49,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 49,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 49,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B4",
+      "midi": 71
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 50,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 51,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D5",
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "measure": 51,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E5",
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "measure": 51,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F5",
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "measure": 51,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G5",
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "measure": 51,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 51,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 52,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 52,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 52,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C6",
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "measure": 52,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B5",
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "measure": 52,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "measure": 52,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 53,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D6",
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "measure": 53,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E6",
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "measure": 53,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F6",
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "measure": 53,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G6",
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "measure": 53,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A6",
+      "midi": 93
+     }
+    ]
+   },
+   {
+    "measure": 53,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 54,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 54,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 54,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     }
+    ]
+   },
+   {
+    "measure": 54,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 54,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 54,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 55,
+    "offset": 0.0,
+    "duration": 2.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C5",
+      "midi": 72
+     },
+     {
+      "pitch": "A5",
+      "midi": 81
+     }
+    ]
+   }
+  ],
+  "left": [
+   {
+    "measure": 1,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 1,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 1,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 1,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 2,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 2,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 2,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 2,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 3,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 3,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 4,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 5,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 6,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 7,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 7,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 8,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "B3",
+      "midi": 59
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 8,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "B3",
+      "midi": 59
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "B3",
+      "midi": 59
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 9,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G3",
+      "midi": 55
+     },
+     {
+      "pitch": "B3",
+      "midi": 59
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 10,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 10,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 10,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 0.0,
+    "duration": 1.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 11,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 12,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#3",
+      "midi": 56
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#3",
+      "midi": 56
+     }
+    ]
+   },
+   {
+    "measure": 12,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 13,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 13,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 14,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#3",
+      "midi": 56
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G#3",
+      "midi": 56
+     }
+    ]
+   },
+   {
+    "measure": 14,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 15,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 15,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 16,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C#4",
+      "midi": 61
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C#4",
+      "midi": 61
+     }
+    ]
+   },
+   {
+    "measure": 16,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 17,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G4",
+      "midi": 67
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A4",
+      "midi": 69
+     }
+    ]
+   },
+   {
+    "measure": 17,
+    "offset": 1.25,
+    "duration": 0.25,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 17,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "G4",
+      "midi": 67
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 18,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D#4",
+      "midi": 63
+     }
+    ]
+   },
+   {
+    "measure": 19,
+    "offset": 0.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 19,
+    "offset": 0.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D4",
+      "midi": 62
+     }
+    ]
+   },
+   {
+    "measure": 19,
+    "offset": 1.0,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C4",
+      "midi": 60
+     }
+    ]
+   },
+   {
+    "measure": 19,
+    "offset": 1.5,
+    "duration": 0.5,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B3",
+      "midi": 59
+     }
+    ]
+   },
+   {
+    "measure": 20,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 20,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 21,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 21,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 22,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 22,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 23,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 23,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 24,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 24,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 25,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 26,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 26,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 27,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 28,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 29,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 30,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "C4",
+      "midi": 60
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   },
+   {
+    "measure": 31,
+    "offset": 0.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 31,
+    "offset": 1.0,
+    "duration": 1.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "D4",
+      "midi": 62
+     },
+     {
+      "pitch": "F4",
+      "midi": 65
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 0.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "E3",
+      "midi": 52
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 0.25,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "D3",
+      "midi": 50
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 0.5,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "C3",
+      "midi": 48
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 0.75,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "B2",
+      "midi": 47
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 1.0,
+    "duration": 0.25,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A2",
+      "midi": 45
+     }
+    ]
+   },
+   {
+    "measure": 32,
+    "offset": 1.25,
+    "duration": 0.75,
+    "rest": true,
+    "voice": 1,
+    "notes": []
+   },
+   {
+    "measure": 33,
+    "offset": 0.0,
+    "duration": 2.0,
+    "rest": false,
+    "voice": 1,
+    "notes": [
+     {
+      "pitch": "A3",
+      "midi": 57
+     },
+     {
+      "pitch": "E4",
+      "midi": 64
+     }
+    ]
+   }
+  ]
+ },
+ "measureCount": 55
+}

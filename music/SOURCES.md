@@ -77,3 +77,22 @@ Converted with `tools/build_stage2.sh` (Schumann and Haydn sources first updated
 | tchaikovsky-wooden-soldiers-op39-5 | 1806 | CC0 | pass |
 | schumann-traumerei-op15-7 | 504 | CC0 | FAIL (37 extra notes): not in app |
 | grieg-albumblatt-op12-7 | 2194 | CC BY-SA 4.0 | FAIL (8 extra notes): not in app |
+
+## Added 16 Dec 2026
+
+Converted with `tools/build_more.sh`: each source folder is copied and upgraded with LilyPond `convert-ly` first. Every piece passes `tools/validate_json.py`, with the round-trip giving 0 missing and 0 extra notes. Embedded Scheme was reviewed and allowed only where it is layout-only (Invention 8, Chopin Op. 28 No. 20, Moonlight).
+
+| File | Mutopia id | Licence |
+|---|---|---|
+| bach-minuet-g-anh114 | 75 | CC0 |
+| bach-minuet-g-minor-anh115 | 76 | CC0 |
+| bach-minuet-g-anh116 | 77 | CC0 |
+| bach-prelude-bwv999 (this edition in D minor) | 60 | CC0 |
+| bach-invention-8-bwv779 | 61 | CC0 |
+| burgmuller-candeur-op100-1 | 202 | CC0 |
+| burgmuller-arabesque-op100-2 | 203 | CC0 |
+| burgmuller-pastorale-op100-3 | 218 | CC0 |
+| burgmuller-innocence-op100-5 | 214 | CC0 |
+| chopin-prelude-op28-20 | 472 | CC0 |
+| beethoven-moonlight-op27-2-1 (quantised to a 1/12 grid so dotted rhythms over triplets survive) | 276 | CC BY-SA 2.5 |
+| chopin-prelude-op28-7 | 470 | CC0. Not used: 23 notes after the grace note in bar 11 came out a beat late |

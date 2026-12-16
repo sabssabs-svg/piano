@@ -23,7 +23,7 @@ async def main():
         await pg.screenshot(path='/tmp/shots2/s1_green.png')
         print('stage1 score', await pg.evaluate('SR.state.score'), 'fx', await pg.evaluate("document.querySelectorAll('#staff .ok-letter').length"))
         res = {}
-        for pid in ['bach-prelude-c-bwv846','bach-invention-1-bwv772','beethoven-fur-elise-woo59','chopin-prelude-op28-4','haydn-sonata-hob16-27-1','mozart-sonata-k545-1','satie-gymnopedie-1','scarlatti-sonata-k11','tchaikovsky-wooden-soldiers-op39-5']:
+        for pid in await pg.evaluate("[...document.querySelectorAll('#pieceMenu [data-id]')].map(e=>e.dataset.id).filter(Boolean)"):
             await pg.evaluate(f"SR.selectPiece('{pid}')")
             await pg.wait_for_function('SR.state.piece && SR.state.piece.id === SR.state.pieceId', timeout=5000)
             # render every view of the piece at zoom 4 to catch rendering errors
