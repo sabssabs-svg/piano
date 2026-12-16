@@ -59,6 +59,12 @@
 
   #letterbox { margin-top: 10px; min-width: 64px; height: 56px; padding: 0 12px; border: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 32px; gap: 10px; }
   #letterbox.wrong { background: #fdd; }
+  #songWrap input { width: 16px; height: 16px; margin: 0; accent-color: #000; }
+  #songInfo { font-size: 12px; color: #666; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 2px; }
+  #songInfo button { font-size: 12px; min-height: 24px; padding: 1px 6px; }
+  #songInfo.hide { display: none; }
+  #staff .acc { font-size: 24px; text-anchor: middle; }
+  body.dark #songInfo { color: #9a9a9a; }
   #fb { height: 20px; margin-top: 6px; font-size: 14px; color: #c00; }
   button[aria-pressed="true"] { background: #e6e6e6; }
   #kbFrame { position: relative; margin: 20px auto 4px; padding: 6px; border: 1px dashed transparent; }
@@ -206,6 +212,7 @@
     <label>Hand <select id="selHand"><option value="left">Left</option><option value="right" selected>Right</option><option value="both">Both</option><option value="mixed">Mixed</option></select></label>
     <label>Show Notes <select id="selShow"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></label>
     <label id="countWrap">Notes <select id="selCount"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label id="songWrap" title="Take the notes, in order, from a randomly chosen piece"><input type="checkbox" id="chkSong"> From a piece</label>
     <button id="btnPeek" title="Show the note name (counts as a miss)">Peek</button>
     <button id="btnReview" aria-pressed="false" title="Practise only the notes you've missed">Review mistakes (0)</button>
     <span id="profTag"></span>
@@ -226,6 +233,7 @@
   </div>
   <div id="main">
     <svg id="staff" viewBox="0 0 640 182" role="img" aria-label="Staff"></svg>
+    <div id="songInfo" class="hide"><span id="songName"></span> <button id="songNext" title="Switch to another random piece">Another piece</button></div>
     <div id="frame" class="hide"><div id="sheet" role="img" aria-label="Score"></div><div id="grip" class="grip" title="Drag to resize (double-click to reset)"></div></div>
     <div id="letterbox" aria-live="polite"></div>
     <div id="fb" aria-live="polite"></div>
@@ -542,7 +550,7 @@
 
   /* ---------- State ---------- */
   const state = {
-    view: 'single', hand: store.get('hand', 'right'), count: store.get('count', 1), showMode: store.get('show2', 'auto'), showNotes: true, setClef: 'treble', review: false, tries: 0, peek: false, score: 0, started: false, timers: [],
+    view: 'single', hand: store.get('hand', 'right'), count: store.get('count', 1), songMode: store.get('song', false), song: null, showMode: store.get('show2', 'auto'), showNotes: true, setClef: 'treble', review: false, tries: 0, peek: false, score: 0, started: false, timers: [],
     // single-notes
     notes: [], idx: 0, busy: false,
     // pieces
@@ -571,9 +579,14 @@
     el('line', { x1: G.x1, x2: G.x1, y1: posY(8), y2: posY(0), stroke: '#000', 'stroke-width': 1 }, svg);
     const sc = G.S / 250;
     el('path', { d: window.SR_GLYPHS[clef], fill: '#000', class: 'clef', transform: `translate(${G.x0 + 12},${G.bottomY}) scale(${sc},${-sc})` }, svg);
+    const ps = notes.map(n => C.staffPosition(n, clef));
+    // Song notes can sit far above or below the staff: make room for them
+    // (only grows past the normal 0-182 box when a note needs it, so ordinary notes look exactly as before)
+    const top = Math.min(0, ...ps.map(p => posY(p) - (p < 4 ? 3.5 * G.S : 8) - 36)), bot = Math.max(182, ...ps.map(p => posY(p) + (p >= 4 ? 3.5 * G.S : 8) + 10));
+    svg.setAttribute('viewBox', `0 ${Math.round(top)} 640 ${Math.round(bot - top)}`);
     if (opts.showLabels) {
       const h = C.HANDS[clef === 'treble' ? 'right' : 'left'];
-      const lo = Math.min(0, C.staffPosition(h.low, clef)), hi = Math.max(8, C.staffPosition(h.high, clef));
+      const lo = Math.min(0, C.staffPosition(h.low, clef), ...ps), hi = Math.max(8, C.staffPosition(h.high, clef), ...ps);
       for (let p = lo; p <= hi; p++) {
         const t = el('text', { x: G.labelX + (p % 2 ? 14 : 0), y: posY(p) + 4, class: 'label', 'data-pos': p }, svg);
         t.textContent = C.positionLetter(p, clef);
@@ -583,13 +596,14 @@
     notes.forEach((note, i) => {
       const x = G.notesX0 + span * (i + 0.5), p = C.staffPosition(note, clef), y = posY(p);
       const g = el('g', { class: 'note-group', 'data-index': i, 'data-midi': note.midi, 'data-pos': p, 'data-x': x }, svg);
-      if (n > 1 && i === opts.current) el('rect', { x: x - 26, y: posY(11.5), width: 52, height: posY(-3.5) - posY(11.5), rx: 4, class: 'target-bg' }, bgL);
+      if (n > 1 && i === opts.current) { const y0 = Math.min(posY(11.5), y - 30), y1 = Math.max(posY(-3.5), y + 30); el('rect', { x: x - 26, y: y0, width: 52, height: y1 - y0, rx: 4, class: 'target-bg' }, bgL); }
       C.ledgerPositions(p).forEach(q => el('line', { x1: x - 17, x2: x + 17, y1: posY(q), y2: posY(q), stroke: '#000', 'stroke-width': 1, class: 'ledger' }, g));
       let cls = 'note';
       if (i < opts.current) cls += ' done';
       if (i === opts.current && opts.wrong) cls += ' wrong';
       const ng = el('g', { class: cls }, g);
       el('ellipse', { cx: x, cy: y, rx: 9.4, ry: 6.6, transform: `rotate(-20 ${x} ${y})`, 'stroke-width': 0 }, ng);
+      if (note.acc) { const a = el('text', { x: x - 24, y: y + 8, class: 'acc' }, ng); a.textContent = { '#': '♯', b: '♭', '##': '𝄪', bb: '𝄫', n: '♮' }[note.acc] || note.acc; }
       const up = p < 4, stemX = up ? x + 8.8 : x - 8.8;
       el('line', { x1: stemX, x2: stemX, y1: y + (up ? -1 : 1), y2: y + (up ? -3.5 : 3.5) * G.S, 'stroke-width': 1.3 }, ng);
     });
@@ -608,7 +622,11 @@
   const KEY_ORDER = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK'];
   const keyEls = {};
   function keyBase() {
-    if (state.view === 'single') return state.setClef === 'bass' ? 48 : 60;
+    if (state.view === 'single') {
+      const t = state.notes[state.idx];
+      if (state.songMode && !state.review && t) return 12 * Math.floor(t.midi / 12);
+      return state.setClef === 'bass' ? 48 : 60;
+    }
     const s = state.steps[state.step];
     const req = s ? s.req.filter(r => !r.done) : [];
     if (!req.length) return state.hand === 'left' ? 48 : 60;
@@ -754,34 +772,86 @@
     }
     return { clef, notes: out };
   }
+  /* "From a piece": notes in order from a random piece — the top line for the right hand, the bottom line for the left */
+  // A note as written in the piece, e.g. key "f#/4" with midi 66 -> F#4 on the F line/space
+  function spelled(key, midi, bar) {
+    const [p, o] = key.split('/'), letter = p[0].toUpperCase(), acc = p.slice(1), octave = +o;
+    return { midi, letter, acc, octave, step: C.diatonicStep(letter, octave), natural: !acc, bar,
+             name: letter + acc + octave, label: letter + ({ '#': '♯', b: '♭' }[acc] || acc), pitchClass: C.PC_NAMES[((midi % 12) + 12) % 12] };
+  }
+  function songLines(d) {
+    const out = { right: [], left: [] };
+    d.measures.forEach(m => [['right', m.r], ['left', m.l]].forEach(([h, evs]) => evs.forEach(e => {
+      if (e.r) return;
+      const idx = e.m.map((_, i) => i).filter(i => e.a[i]);
+      if (!idx.length) return;
+      const i = h === 'right' ? idx.reduce((a, b) => (e.m[b] > e.m[a] ? b : a)) : idx.reduce((a, b) => (e.m[b] < e.m[a] ? b : a));
+      out[h].push(spelled(e.k[i], e.m[i], m.n));
+    })));
+    return out;
+  }
+  // state.song = { id, lines, pos: {right, left} }; position is remembered per profile
+  function loadSong(id, pos) {
+    const pick = id || CATALOG[Math.floor(Math.random() * CATALOG.length)].id;
+    state.busy = true;
+    $('songName').textContent = 'Loading…';
+    return loadPiece(pick).then(d => {
+      state.song = { id: pick, lines: songLines(d), pos: pos || { right: 0, left: 0 } };
+      store.set('songPos', { id: pick, pos: state.song.pos });
+    });
+  }
+  function songCaption() {
+    const s = state.song, c = s && CATALOG.find(x => x.id === s.id);
+    if (!c) return;
+    const n = state.notes[Math.min(state.idx, state.notes.length - 1)];
+    $('songName').textContent = `${c.composer} – ${c.title}${n && n.bar !== undefined ? ' · bar ' + n.bar : ''}`;
+  }
+  function songSet() {
+    const s = state.song, clef = chooseClef(), hand = clef === 'bass' ? 'left' : 'right', line = s.lines[hand];
+    if (s.pos[hand] >= line.length) return null;   // piece finished for this hand
+    const notes = line.slice(s.pos[hand], s.pos[hand] + state.count);
+    s.pos[hand] += notes.length;
+    store.set('songPos', { id: s.id, pos: s.pos });
+    return { clef, notes };
+  }
+
   // Are the note names shown for the current note?
   function namesShown() {
     if (state.showMode === 'on') return true;
     if (state.showMode === 'off') return state.peek;
     const t = state.notes[state.idx];
     if (!t) return false;
-    return state.peek || st(nk(state.setClef, t.midi)).streak < FADE_AFTER;
+    return state.peek || ((stats[nk(state.setClef, t.midi)] || {}).streak || 0) < FADE_AFTER;
   }
   function renderSingle(wrong) {
     const show = namesShown();
     renderStaff(state.notes, state.setClef, { current: state.idx, showLabels: show, wrong });
     const t = state.notes[state.idx];
-    setLetters(t ? [t.letter] : [], wrong, show);
+    setLetters(t ? [t.label || t.letter] : [], wrong, show);
     $('score').textContent = state.score;
+    if (state.songMode) songCaption();
     paintKeys();
   }
   function feedback(text) { $('fb').textContent = SET.wrongMsg ? text || '' : ''; }
   function playSequence(notes) { if (!SET.autoPlay) return; notes.forEach((n, i) => later(() => AudioEngine.play(n.midi), i * 330)); }
   function newSet() {
     clearTimers();
-    const set = pickSet();
+    let set = null;
+    if (state.songMode && !state.review) {
+      if (!state.song) { const sp = store.get('songPos', null); loadSong(sp && sp.id, sp && sp.pos).then(newSet).catch(() => { state.songMode = false; newSet(); }); return; }
+      set = songSet();
+      if (!set) { loadSong(null).then(newSet); return; }   // finished: move on to another random piece
+    }
+    set = set || pickSet();
     state.setClef = set.clef; state.notes = set.notes;
     state.idx = 0; state.busy = false; state.tries = 0; state.peek = false;
     feedback('');
     renderSingle();
+    $('songInfo').classList.toggle('hide', !(state.songMode && !state.review));
     if (state.started) playSequence(state.notes);
   }
   function record(target) {
+    if (!target.natural || C.naturalPool(state.setClef === 'bass' ? 'left' : 'right').indexOf(target.midi) < 0) return;
     const k = nk(state.setClef, target.midi), s = st(k), clean = state.tries === 0 && !state.peek;
     if (clean) {
       s.ok++; s.streak++; s.b = Math.min(s.b + 1, BOX_MS.length - 1); s.due = Date.now() + BOX_MS[s.b];
@@ -801,22 +871,23 @@
     if (state.busy) return null;
     const target = state.notes[state.idx];
     if (!target) return null;
-    if (midi === target.midi) {
+    const songNotes = state.songMode && !state.review;
+    if (songNotes ? (midi - target.midi) % 12 === 0 : midi === target.midi) {
       record(target);
       state.score++; state.idx++; state.tries = 0; state.peek = false;
       feedback('');
       renderSingle();
       const g = $('staff').querySelector(`.note-group[data-index="${state.idx - 1}"]`);
       const top = Math.min(g.getBBox().y, posY(8)) - 8;
-      okLetter($('staff').querySelector('.fx'), +g.dataset.x, top, target.letter);
+      okLetter($('staff').querySelector('.fx'), +g.dataset.x, top, target.label || target.letter);
       if (state.idx >= state.notes.length) { state.busy = true; paintKeys(); later(newSet, 350); }
       return 'ok';
     } else {
       state.tries++;
       const played = C.makeNote(midi).pitchClass;
       const keyFor = m => ({ 0: 'A', 12: 'K' })[m - keyBase()];
-      if (played === target.pitchClass) feedback(`Right letter, wrong octave: this is the ${target.midi > midi ? 'higher' : 'lower'} ${target.letter} (key ${keyFor(target.midi) || ''}).`);
-      else feedback(state.tries >= 2 ? `You played ${played}. It's ${target.letter}.` : `You played ${played}.`);
+      if (played === target.pitchClass && !songNotes) feedback(`Right letter, wrong octave: this is the ${target.midi > midi ? 'higher' : 'lower'} ${target.letter} (key ${keyFor(target.midi) || ''}).`);
+      else feedback(state.tries >= 2 ? `You played ${played}. It's ${target.label || target.letter}.` : `You played ${played}.`);
       renderSingle(true);
       clearTimeout(state.wrongT);
       state.wrongT = setTimeout(() => renderSingle(false), 250);
@@ -1119,6 +1190,8 @@
     const single = v === 'single';
     $('staff').classList.toggle('hide', !single);
     $('countWrap').classList.toggle('hide', !single);
+    $('songWrap').classList.toggle('hide', !single);
+    if (!single) $('songInfo').classList.add('hide');
     $('frame').classList.toggle('hide', single);
     $('tools').classList.toggle('hide', single);
     $('modeWrap').classList.toggle('hide', single);
@@ -1176,7 +1249,9 @@
   /* ---------- Wiring ---------- */
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    // Don't treat typing in a text box (e.g. a profile name) as notes; tick boxes and Escape still work
+    const tg = e.target, typing = tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || (tg.tagName === 'INPUT' && !/^(checkbox|radio|button|submit)$/i.test(tg.type)));
+    if (typing && e.key !== 'Escape') return;
     if (!state.started) { e.preventDefault(); start(); return; }
     if (e.key === 'Escape') { $('setMenu').classList.add('hide'); $('progPop').classList.add('hide'); return closeMenu(); }
     const off = C.KEY_OFFSETS[e.code];
@@ -1226,6 +1301,8 @@
   blurAfter('selCount', v => { state.count = +v; store.set('count', state.count); newSet(); });
   blurAfter('selHand', v => { state.hand = v; store.set('hand', v); if (state.view === 'single') { state.notes = []; newSet(); } else renderPiece(); });
   blurAfter('selMode', v => { state.mode = v; store.set('mode', v); if (state.piece) renderPiece(); });
+  $('chkSong').addEventListener('change', e => { state.songMode = e.target.checked; store.set('song', state.songMode); e.target.blur(); state.notes = []; newSet(); });
+  $('songNext').addEventListener('click', e => { e.currentTarget.blur(); clearTimers(); loadSong(null).then(() => { state.notes = []; newSet(); }); });
   $('progClose').addEventListener('click', () => $('progPop').classList.add('hide'));
   $('progPop').addEventListener('click', e => { if (e.target === $('progPop')) $('progPop').classList.add('hide'); });
   $('counter').addEventListener('click', showProgress);
@@ -1242,6 +1319,7 @@
   $('selShow').value = state.showMode;
   updateReview();
   $('selMode').value = state.mode;
+  $('chkSong').checked = state.songMode;
   if ([1, 2, 3, 4].indexOf(state.count) < 0) state.count = 1;
   $('selCount').value = String(state.count);
   if (state.hand === 'both') state.hand = 'right';

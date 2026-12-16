@@ -3,6 +3,7 @@
 A plain, black-and-white page for practising reading sheet music on the piano.
 
 - **Single notes:** random notes on the treble or bass staff, or both mixed. Note names fade as you learn them. Notes you miss come back more often, and a Review button drills them.
+  Tick **From a piece** to get the notes in order from a random piece instead: the melody for the right hand, the bass line for the left. Sharps and flats are shown, any octave counts, and it moves to another random piece at the end (or tap **Another piece**).
 - **Pieces:** 21 public-domain classical pieces (Bach, Beethoven, Burgmüller, Chopin, Handel, Haydn, Mozart, Satie, Scarlatti, Tchaikovsky) on a grand staff. The next note to play is highlighted. Practise left hand, right hand or both, one passage on repeat or the whole piece.
 - **Input:** a one-octave computer keyboard (A W S E D F T G Y H U J K = C to C) or the on-screen keys. MIDI keyboard support is planned.
 - Works on phones and tablets. The settings menu (⚙) switches individual features on and off, and has dark and high-contrast modes.

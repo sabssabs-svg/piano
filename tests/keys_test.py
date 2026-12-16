@@ -10,7 +10,7 @@ async def run(ctxargs, name):
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
         await pg.goto('http://localhost:8768/index.html')
         touch = ctxargs.get('has_touch')
-        if touch: await pg.tap('#start')
+        if touch: await pg.keyboard.press('KeyQ')
         else: await pg.keyboard.press('KeyQ')
         await pg.wait_for_timeout(200)
         # open settings, tick names + highlight

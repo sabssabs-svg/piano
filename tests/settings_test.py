@@ -24,7 +24,7 @@ async def main():
         await pg.evaluate("localStorage.setItem('sr.count','3')")
         await pg.click('#setBtn'); await pg.click('#setMenu [data-prof=Test]'); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(500)
         print('after switch: tag', await pg.inner_text('#profTag'), 'count', await pg.evaluate("document.getElementById('selCount').value"), 'test settings dark?', await pg.evaluate("document.body.classList.contains('hc')"))
-        await pg.click('#start'); await pg.click('#setBtn'); await pg.click('#setMenu [data-prof=Albert]'); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(500)
+        await pg.keyboard.press('KeyQ'); await pg.click('#setBtn'); await pg.click('#setMenu [data-prof=Albert]'); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(500)
         print('back: tag', await pg.inner_text('#profTag'), 'count', await pg.evaluate("document.getElementById('selCount').value"), 'hc kept', await pg.evaluate("document.body.classList.contains('hc')"))
         await pg.wait_for_timeout(500)
         print('service worker', await pg.evaluate("navigator.serviceWorker.getRegistrations().then(r=>r.length)"))

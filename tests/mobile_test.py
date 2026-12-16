@@ -12,7 +12,7 @@ async def main():
             pg = await ctx.new_page(); errs=[]
             pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto('http://localhost:8767/index.html')
-            await pg.tap('#start'); await pg.wait_for_timeout(300)
+            await pg.keyboard.press('KeyQ'); await pg.wait_for_timeout(300)
             # tap correct key on screen
             m, base = await pg.evaluate('[SR.state.notes[0].midi, SR.state.setClef==="bass"?48:60]')
             await pg.locator('.key').nth(m-base).tap(); await pg.wait_for_timeout(100)
